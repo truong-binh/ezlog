@@ -1,0 +1,8 @@
+/* SetupDialog - Draggable modal header */
+.modal-header {
+  cursor: move;
+  user-select: none;
+}
+.modal-header:active {
+  cursor: grabbing;
+}

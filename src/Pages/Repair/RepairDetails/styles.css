@@ -1,0 +1,31 @@
+.btn {
+  margin-right: 10px;
+  margin-bottom: 5px;
+}
+
+.error {
+  color: red;
+  font-size: 11px;
+}
+
+.fee-count {
+  color: #20a8d8;
+}
+
+.rowselected {
+  background-color: #20a8d8;
+  color: white;
+}
+.select-serial tr:hover {
+  cursor: pointer;
+}
+.custom-show-image {
+  /* font-size: 17px; */
+  margin-top: 0px;
+}
+.custom-show-image:hover {
+  cursor: pointer;
+}
+.header-table-custom > th {
+  text-align: center;
+}

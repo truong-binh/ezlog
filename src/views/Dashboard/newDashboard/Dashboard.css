@@ -1,0 +1,1273 @@
+.dashboard-new-wrapper {
+  padding: 20px;
+  background-color: #f5f7fa;
+  min-height: calc(100vh - 60px);
+  position: relative;
+}
+
+.dashboard-loading {
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  background: #3b82f6;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.dashboard-loading i {
+  font-size: 16px;
+}
+
+.dashboard-content {
+  margin: 0;
+}
+
+.dashboard-main {
+  padding-right: 15px;
+}
+
+.dashboard-sidebar {
+  padding-left: 15px;
+}
+
+/* Stat Cards */
+.stat-cards-row {
+  margin: 0 -10px;
+}
+
+.stat-cards-row > [class*='col-'] {
+  padding: 0 10px;
+}
+
+.stat-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  height: 100%;
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+.stat-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.stat-card-title {
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 500;
+  line-height: 1.4;
+  flex: 1;
+}
+
+.stat-card-icon {
+  color: #cbd5e1;
+  font-size: 16px;
+}
+
+.stat-card-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 12px;
+  line-height: 1;
+}
+
+.stat-card-unit {
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 500;
+  margin-left: 4px;
+}
+
+.stat-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-card-trend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.stat-card-trend.up {
+  color: #10b981;
+}
+
+.stat-card-trend.down {
+  color: #ef4444;
+}
+
+.stat-card-compare {
+  font-size: 12px;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.mini-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 24px;
+  margin-left: auto;
+}
+
+.mini-bar {
+  width: 6px;
+  min-height: 4px;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Report Card */
+.report-card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  height: 260px;
+}
+
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.report-header h5 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.report-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.report-actions .icon-btn {
+  color: #94a3b8;
+  padding: 4px 8px;
+  transition: all 0.2s;
+}
+
+.report-actions .icon-btn:hover {
+  color: #3b82f6;
+  background: #eff6ff;
+  border-radius: 4px;
+}
+
+.vehicle-status-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.status-item {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.status-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.status-label {
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 500;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.status-value {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 8px 0;
+  display: block;
+}
+
+.status-online {
+  font-size: 12px;
+  color: #10b981;
+  font-weight: 500;
+}
+
+/* Chart Card */
+.chart-card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.chart-container {
+  position: relative;
+  min-height: 300px;
+}
+
+.chart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  color: #cbd5e1;
+  border: 2px dashed #e2e8f0;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.chart-empty i {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.chart-empty p {
+  font-size: 14px;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 16px;
+  font-size: 13px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #64748b;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-dot.red {
+  background-color: #ef4444;
+}
+
+.legend-dot.green {
+  background-color: #10b981;
+}
+
+/* Sidebar */
+.sidebar-buttons {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border: 2px solid #fbbf24;
+  border-radius: 8px;
+  padding: 16px 18px;
+  color: #1e293b;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  transition: all 0.3s ease;
+  width: 100%;
+  cursor: pointer;
+}
+
+.sidebar-btn:hover {
+  background: #fffbeb;
+  border-color: #f59e0b;
+  transform: translateX(4px);
+  color: #1e293b;
+}
+
+.sidebar-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2);
+}
+
+.sidebar-btn.danger {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.sidebar-btn.danger:hover {
+  background: #fef2f2;
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
+.sidebar-btn i {
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+/* Notification Card */
+.notification-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  
+}
+
+.notification-card .card-body {
+  padding: 18px;
+}
+
+.notification-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.notification-header i {
+  font-size: 18px;
+}
+
+.notification-message {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  opacity: 0.95;
+}
+
+.notification-link {
+  color: #fff;
+  text-decoration: underline;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.notification-link:hover {
+  color: #fff;
+  opacity: 0.9;
+  text-decoration: underline;
+}
+
+/* Alert Error */
+.alert {
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.alert i {
+  font-size: 20px;
+}
+
+/* Responsive */
+@media (max-width: 1199px) {
+  .vehicle-status-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 991px) {
+  .dashboard-main {
+    padding-right: 15px;
+    margin-bottom: 20px;
+  }
+  
+  .dashboard-sidebar {
+    padding-left: 15px;
+  }
+
+  .sidebar-buttons {
+    position: static;
+  }
+}
+
+@media (max-width: 767px) {
+  .dashboard-new-wrapper {
+    padding: 12px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .stat-card-value {
+    font-size: 28px;
+  }
+
+  .vehicle-status-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .status-item {
+    padding: 12px;
+  }
+
+  .status-value {
+    font-size: 24px;
+  }
+
+  .chart-empty {
+    min-height: 200px;
+  }
+
+  .sidebar-btn {
+    padding: 14px 16px;
+    font-size: 14px;
+  }
+    .report-card {
+   
+    height: 600px;
+  }
+   
+}
+
+@media (max-width: 575px) {
+  .stat-cards-row {
+    margin: 0;
+  }
+
+  .stat-cards-row > [class*='col-'] {
+    padding: 0;
+    margin-bottom: 12px;
+  }
+
+  .vehicle-status-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-legend {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dashboard-loading {
+    top: 60px;
+    right: 10px;
+    left: 10px;
+    font-size: 13px;
+    padding: 10px 16px;
+  }
+}
+
+/* Sidebar Warning Wrapper */
+.sidebar-warning-wrapper {
+  position: sticky;
+  top: 20px;
+}
+
+/* Override styles cho WarningCarTable để match với giao diện mới */
+.sidebar-warning-wrapper .dropdown-dashboard {
+  margin-bottom: 12px;
+}
+
+.sidebar-warning-wrapper .dropdown-dashboard .header-dropdown {
+  background: #fff;
+  border: none;
+  border-left: 4px solid #fbbf24;
+  border-radius: 12px;
+  padding: 16px 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.sidebar-warning-wrapper .dropdown-dashboard .header-dropdown:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transform: translateX(2px);
+  border-left-color: #f59e0b;
+}
+
+/* Danger State */
+.sidebar-warning-wrapper .dropdown-dashboard.danger .header-dropdown {
+  border-left-color: #ef4444;
+}
+
+.sidebar-warning-wrapper .dropdown-dashboard.danger .header-dropdown:hover {
+  border-left-color: #dc2626;
+}
+
+/* Header Text */
+.sidebar-warning-wrapper .dropdown-dashboard .header-dropdown span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+  flex: 1;
+  line-height: 1.4;
+}
+
+.sidebar-warning-wrapper .dropdown-dashboard.danger .header-dropdown span {
+  color: #1e293b;
+}
+
+/* Header Icon */
+.sidebar-warning-wrapper .dropdown-dashboard .header-dropdown i {
+  font-size: 14px;
+  color: #94a3b8;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-warning-wrapper .dropdown-dashboard.active .header-dropdown i {
+  transform: rotate(180deg);
+}
+
+/* Dropdown Content - CARD VIEW MỚI */
+.sidebar-warning-wrapper .dropdown-content {
+  background: #fff;
+  border: none;
+  border-radius: 12px;
+  margin-top: 8px;
+  padding: 0;
+  max-height: 400px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Table Container with Scroll */
+.sidebar-warning-wrapper .dropdown-content .table-wrapper {
+  max-height: 350px;
+  overflow-y: auto;
+  padding: 12px;
+}
+
+/* Warning Table Style */
+.sidebar-warning-wrapper .dropdown-content table {
+  width: 100%;
+  font-size: 13px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.sidebar-warning-wrapper .dropdown-content table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #fff;
+}
+
+.sidebar-warning-wrapper .dropdown-content table th {
+  background: #f8fafc;
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #64748b;
+  border-bottom: 2px solid #e2e8f0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-warning-wrapper .dropdown-content table tbody tr {
+  transition: all 0.2s ease;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.sidebar-warning-wrapper .dropdown-content table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.sidebar-warning-wrapper .dropdown-content table td {
+  padding: 12px;
+  color: #475569;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 13px;
+}
+
+/* Warning Badge - SỐ LƯỢNG CẢNH BÁO */
+.sidebar-warning-wrapper .warning-badge {
+  background: #fef3c7;
+  color: #d97706;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 12px;
+  min-width: 24px;
+  text-align: center;
+  display: inline-block;
+}
+
+.sidebar-warning-wrapper .dropdown-dashboard.danger .warning-badge {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* Empty State */
+.sidebar-warning-wrapper .dropdown-content .empty-state {
+  padding: 40px 20px;
+  text-align: center;
+  color: #94a3b8;
+}
+
+.sidebar-warning-wrapper .dropdown-content .empty-state i {
+  font-size: 48px;
+  margin-bottom: 12px;
+  color: #cbd5e1;
+}
+
+.sidebar-warning-wrapper .dropdown-content .empty-state p {
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Status Badge in Table */
+.sidebar-warning-wrapper .status-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.sidebar-warning-wrapper .status-badge.warning {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.sidebar-warning-wrapper .status-badge.danger {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.sidebar-warning-wrapper .status-badge.success {
+  background: #d1fae5;
+  color: #059669;
+}
+
+/* Link Style in Table */
+.sidebar-warning-wrapper .dropdown-content table td a {
+  color: #3b82f6;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.sidebar-warning-wrapper .dropdown-content table td a:hover {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+/* Custom Scrollbar for Dropdown Content */
+.sidebar-warning-wrapper .dropdown-content .table-wrapper::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-warning-wrapper .dropdown-content .table-wrapper::-webkit-scrollbar-track {
+  background: #f8fafc;
+  border-radius: 3px;
+}
+
+.sidebar-warning-wrapper .dropdown-content .table-wrapper::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.sidebar-warning-wrapper .dropdown-content .table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Loading State */
+.sidebar-warning-wrapper .loading-state {
+  padding: 30px 20px;
+  text-align: center;
+  color: #94a3b8;
+}
+
+.sidebar-warning-wrapper .loading-state i {
+  font-size: 24px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Footer Actions in Dropdown */
+.sidebar-warning-wrapper .dropdown-content .dropdown-footer {
+  padding: 12px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  text-align: center;
+}
+
+.sidebar-warning-wrapper .dropdown-content .dropdown-footer a {
+  color: #3b82f6;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.sidebar-warning-wrapper .dropdown-content .dropdown-footer a:hover {
+  color: #2563eb;
+}
+
+/* Responsive cho Warning Cards */
+@media (max-width: 991px) {
+  .sidebar-warning-wrapper {
+    position: static;
+    margin-top: 20px;
+  }
+  
+  .sidebar-warning-wrapper .dropdown-content {
+    max-height: 300px;
+  }
+  
+  .sidebar-warning-wrapper .dropdown-content .table-wrapper {
+    max-height: 250px;
+  }
+}
+
+@media (max-width: 767px) {
+  .sidebar-warning-wrapper .dropdown-dashboard .header-dropdown {
+    padding: 14px 16px;
+  }
+  
+  .sidebar-warning-wrapper .dropdown-dashboard .header-dropdown span {
+    font-size: 13px;
+  }
+  
+  .sidebar-warning-wrapper .dropdown-content table {
+    font-size: 12px;
+  }
+  
+  .sidebar-warning-wrapper .dropdown-content table th,
+  .sidebar-warning-wrapper .dropdown-content table td {
+    padding: 8px 10px;
+  }
+}
+
+/* Clickable Stat Card */
+.stat-card.clickable:hover {
+  cursor: pointer;
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.status-item.clickable:hover {
+  cursor: pointer;
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* ...existing code... */
+/* ===== SIDEBAR WARNING CARD - DESIGN ĐÚNG VỚI BORDER TOÀN BỘ ===== */
+.sidebar-warning-wrapper {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Warning Card Container */
+.sidebar-warning-wrapper .dropdown-dashboard {
+  margin-bottom: 0;
+  background: transparent;
+  border: none;
+}
+
+/* Warning Card Header - BORDER TOÀN BỘ */
+.sidebar-warning-wrapper .dropdown-dashboard .header-dropdown {
+  background: #fff;
+  border: 2px solid #fda362;
+  border-radius: 8px;
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.sidebar-warning-wrapper .dropdown-dashboard .header-dropdown:hover {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  transform: translateY(-1px);
+}
+
+/* Danger State - BORDER ĐỎ */
+.sidebar-warning-wrapper .dropdown-dashboard.danger .header-dropdown {
+  border-color: #ef4444;
+}
+
+/* Header Text */
+.sidebar-warning-wrapper .dropdown-dashboard .header-dropdown span {
+  font-size: 15px;
+  font-weight: 400;
+  color: #1e293b;
+  flex: 1;
+  line-height: 1.4;
+}
+
+/* Header Icon - CHEVRON RIGHT XÁM NHẠT */
+.sidebar-warning-wrapper .dropdown-dashboard .header-dropdown i {
+  font-size: 14px;
+  color: #cbd5e1;
+  transition: all 0.2s ease;
+}
+
+.sidebar-warning-wrapper .dropdown-dashboard .header-dropdown:hover i {
+  color: #94a3b8;
+  transform: translateX(2px);
+}
+
+/* Active State - KHI MỞ DROPDOWN */
+.sidebar-warning-wrapper .dropdown-dashboard.active .header-dropdown {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.sidebar-warning-wrapper .dropdown-dashboard.active .header-dropdown i {
+  transform: rotate(90deg);
+}
+
+/* Dropdown Content - NỘI DUNG KHI MỞ */
+.sidebar-warning-wrapper .dropdown-content {
+  background: #fff;
+  border: 2px solid #fda362;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  margin-top: 0;
+  padding: 0;
+  max-height: 400px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  animation: slideDown 0.3s ease;
+}
+
+.sidebar-warning-wrapper .dropdown-dashboard.danger .dropdown-content {
+  border-color: #ef4444;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 400px;
+  }
+}
+
+/* Table Container with Scroll */
+.sidebar-warning-wrapper .dropdown-content .table-wrapper {
+  max-height: 350px;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+/* Warning Table Style */
+.sidebar-warning-wrapper .dropdown-content table {
+  width: 100%;
+  font-size: 13px;
+  border-collapse: collapse;
+}
+
+.sidebar-warning-wrapper .dropdown-content table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #fff;
+}
+
+.sidebar-warning-wrapper .dropdown-content table th {
+  background: #f8fafc;
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #64748b;
+  border-bottom: 2px solid #e2e8f0;
+  font-size: 12px;
+}
+
+.sidebar-warning-wrapper .dropdown-content table tbody tr {
+  transition: all 0.2s ease;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.sidebar-warning-wrapper .dropdown-content table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.sidebar-warning-wrapper .dropdown-content table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.sidebar-warning-wrapper .dropdown-content table td {
+  padding: 12px;
+  color: #475569;
+  font-size: 13px;
+}
+
+.sidebar-warning-wrapper .dropdown-content table td a {
+  color: #3b82f6;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.sidebar-warning-wrapper .dropdown-content table td a:hover {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+/* NOTIFICATION CARD - THÔNG BÁO HỆ THỐNG */
+.sidebar-warning-wrapper .notification-card {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+  margin-top: 8px;
+  /* Không có height cố định - tự động theo nội dung */
+  height: auto !important;
+  min-height: auto !important;
+}
+
+.sidebar-warning-wrapper .notification-card .card-body {
+  padding: 18px 20px;
+}
+
+.sidebar-warning-wrapper .notification-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.sidebar-warning-wrapper .notification-header i {
+  font-size: 18px;
+  background: rgba(255, 255, 255, 0.25);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.sidebar-warning-wrapper .notification-message {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  opacity: 0.95;
+  color: #fff;
+}
+
+.sidebar-warning-wrapper .notification-link {
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+  opacity: 0.95;
+}
+
+.sidebar-warning-wrapper .notification-link:hover {
+  color: #fff;
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.sidebar-warning-wrapper .notification-link i {
+  font-size: 12px;
+}
+
+/* Empty State */
+.sidebar-warning-wrapper .dropdown-content .empty-state {
+  padding: 40px 20px;
+  text-align: center;
+  color: #94a3b8;
+}
+
+.sidebar-warning-wrapper .dropdown-content .empty-state i {
+  font-size: 48px;
+  margin-bottom: 12px;
+  color: #cbd5e1;
+}
+
+.sidebar-warning-wrapper .dropdown-content .empty-state p {
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Status Badge */
+.sidebar-warning-wrapper .status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.sidebar-warning-wrapper .status-badge.warning {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.sidebar-warning-wrapper .status-badge.danger {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.sidebar-warning-wrapper .status-badge.success {
+  background: #d1fae5;
+  color: #059669;
+}
+
+/* Custom Scrollbar */
+.sidebar-warning-wrapper .dropdown-content .table-wrapper::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-warning-wrapper .dropdown-content .table-wrapper::-webkit-scrollbar-track {
+  background: #f8fafc;
+  border-radius: 3px;
+}
+
+.sidebar-warning-wrapper .dropdown-content .table-wrapper::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.sidebar-warning-wrapper .dropdown-content .table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+/* ...existing code... (giữ nguyên tất cả CSS phía trên) */
+
+/* NOTIFICATION CARD - THÔNG BÁO HỆ THỐNG - CHIỀU CAO TỰ ĐỘNG */
+.sidebar-warning-wrapper .notification-card {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+  margin-top: 8px;
+  /* Không có height cố định - tự động theo nội dung */
+  height: auto;
+  min-height: auto;
+}
+
+.sidebar-warning-wrapper .notification-card .card-body {
+  padding: 18px 20px;
+  /* Đảm bảo không có height cố định */
+  height: auto;
+}
+
+.sidebar-warning-wrapper .notification-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  /* Tự động wrap nếu text dài */
+  flex-wrap: wrap;
+}
+
+.sidebar-warning-wrapper .notification-header i {
+  font-size: 18px;
+  background: rgba(255, 255, 255, 0.25);
+  width: 32px;
+  height: 32px;
+  min-width: 32px; /* Đảm bảo icon không bị co */
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0; /* Icon không bị shrink */
+}
+
+.sidebar-warning-wrapper .notification-header span {
+  flex: 1;
+  line-height: 1.4;
+  /* Cho phép text wrap */
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.sidebar-warning-wrapper .notification-message {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  opacity: 0.95;
+  color: #fff;
+  /* Cho phép text wrap */
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+.sidebar-warning-wrapper .notification-link {
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+  opacity: 0.95;
+  /* Cho phép wrap nếu cần */
+  flex-wrap: wrap;
+}
+
+.sidebar-warning-wrapper .notification-link:hover {
+  color: #fff;
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.sidebar-warning-wrapper .notification-link i {
+  font-size: 12px;
+}
+
+/* Responsive cho notification card */
+@media (max-width: 767px) {
+  .sidebar-warning-wrapper .notification-card .card-body {
+    padding: 16px 18px;
+  }
+  
+  .sidebar-warning-wrapper .notification-header {
+    font-size: 14px;
+  }
+  
+  .sidebar-warning-wrapper .notification-header i {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    min-height: 28px;
+    font-size: 16px;
+  }
+  
+  .sidebar-warning-wrapper .notification-message {
+    font-size: 12px;
+  }
+  
+  .sidebar-warning-wrapper .notification-link {
+    font-size: 12px;
+  }
+}
+
+/* ...existing code... */
+/* Responsive */
+@media (max-width: 991px) {
+  .sidebar-warning-wrapper {
+    position: static;
+    margin-top: 20px;
+  }
+  
+  .sidebar-warning-wrapper .dropdown-content {
+    max-height: 300px;
+  }
+  
+  .sidebar-warning-wrapper .dropdown-content .table-wrapper {
+    max-height: 250px;
+  }
+}
+
+@media (max-width: 767px) {
+  .sidebar-warning-wrapper .dropdown-dashboard .header-dropdown {
+    padding: 14px 16px;
+  }
+  
+  .sidebar-warning-wrapper .dropdown-dashboard .header-dropdown span {
+    font-size: 14px;
+  }
+  
+  .sidebar-warning-wrapper .dropdown-content {
+    padding: 12px;
+  }
+  
+  .sidebar-warning-wrapper .dropdown-content table {
+    font-size: 12px;
+  }
+  
+  .sidebar-warning-wrapper .dropdown-content table th,
+  .sidebar-warning-wrapper .dropdown-content table td {
+    padding: 8px 10px;
+  }
+}
+
+/* Clickable Cards */
+.stat-card.clickable:hover {
+  cursor: pointer;
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.status-item.clickable:hover {
+  cursor: pointer;
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* ...existing code... */

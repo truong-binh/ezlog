@@ -1,0 +1,110 @@
+.general-card {
+  height: 138px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.general-card .card-title {
+  font-size: 20px;
+  font-weight: bold;
+}
+.general-card .card-value {
+  font-size: 24px;
+  padding-bottom: 10px;
+}
+.revenue-as-car-table thead {
+  background-color: white !important;
+}
+.revenue-as-car-table tbody {
+  background-color: white !important;
+}
+.revenue-as-car-table .table {
+  margin-bottom: 1.5rem !important;
+}
+.char-trip-number .char-trip-number-title-area {
+  display: flex;
+  justify-content: center;
+}
+.char-trip-number .char-trip-number-title-area .dropdown-toggle-no-btn {
+  border: none;
+}
+.char-trip-number .char-trip-number-title-area .char-trip-number-title-div {
+  font-weight: 600;
+  font-size: 24px;
+}
+.card-footer .char-trip-number-footer-info {
+  font-weight: 500;
+  font-size: 16px;
+  margin: 0 20px 0 40px;
+}
+.card-footer .char-trip-number-footer-info .row {
+  margin-bottom: 5px;
+}
+.repair-car-table {
+  height: 316px;
+  background-color: white;
+  border: 1px solid #c8ced3;
+  overflow-y: auto;
+}
+.table-as-list {
+  width: 100%;
+  border-spacing: 5px;
+}
+.table-as-list .t-head {
+  font-size: large;
+  font-weight: 600;
+  display: grid;
+}
+.table-as-list .t-row {
+  height: 35px;
+  padding: 5px;
+  border-bottom: 1px solid #ccc;
+}
+.table-as-list .t-cell {
+  float: left;
+  display: flex;
+  width: 100px;
+  align-items: center;
+}
+.table-as-list .table-row-title {
+  width: 25%;
+}
+.table-as-list .table-row-content {
+  width: 75%;
+}
+.alarm-card .alarm-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.alarm-card .alarm-card-header .btn-secondary {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+.alarm-card .alarm-card-header .alarm-card-header-title {
+  font-size: 24px;
+  font-weight: 400;
+}
+.alarm-card .card-header-action {
+  font-size: 14px;
+  font-weight: 500;
+}
+.container-chart-card .container-chart-card-title-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.container-chart-card .container-chart-card-title-area .btn-secondary {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+.container-chart-card .container-chart-card-title-area .dropdown-toggle-no-btn {
+  border: none;
+}
+.container-chart-card
+  .container-chart-card-title-area
+  .container-chart-card-title-div {
+  font-weight: 600;
+  font-size: 24px;
+}

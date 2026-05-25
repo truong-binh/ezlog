@@ -1,0 +1,14 @@
+.filter-search{
+    display: flex;
+    margin-top: 15px;
+    width: -webkit-fill-available;
+}
+.filter-search label{
+    display: inline-block;
+    width: 150px;
+    font-size: 23px;
+    font-weight: bold;
+}
+/* .filter-search .css-2b097c-container{
+    width: 50%;
+} */

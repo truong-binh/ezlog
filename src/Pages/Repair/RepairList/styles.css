@@ -1,0 +1,13 @@
+.btn {
+  margin-right: 10px;
+  margin-bottom: 5px;
+}
+
+.link {
+  font-style: italic;
+  text-decoration: underline;
+}
+
+.link-disable {
+  font-style: italic;
+}

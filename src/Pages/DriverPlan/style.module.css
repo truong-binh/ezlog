@@ -1,0 +1,14 @@
+.list-car th{
+  padding: 0.75rem 0.2rem 0.75rem 0.2rem !important;
+}
+
+.list-car td{
+  padding: 0.75rem 0.2rem 0.75rem 0.2rem !important;
+}
+.list-car .css-g1d714-ValueContainer{
+  padding-right: 0px;
+  padding-left: 0px;
+}
+.list-car .date-time-input{
+  max-width: 244px;
+}

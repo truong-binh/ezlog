@@ -1,0 +1,43 @@
+.margin-page {
+  margin: 2cm;
+  padding: 5px;
+}
+
+.body-print {
+  margin-top: 20px;
+}
+
+.body-print table {
+  margin-top: 20px;
+}
+
+.total {
+  font-weight: bold;
+}
+
+.print-source {
+  display: none;
+}
+
+body > .print-source {
+  display: block;
+}
+
+@media print {
+  .print-source {
+    display: block;
+    background-color: white;
+  }
+}
+
+@page {
+  size: A4;
+}
+
+@page :left {
+  margin-left: 3cm;
+}
+
+@page :right {
+  margin-left: 4cm;
+}

@@ -1,0 +1,18 @@
+.DateRangePicker_picker {
+    z-index: 10;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+}
+
+.DateInput_input {
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+}
+
+/* .input-group-prepend {
+    height: 35px;
+} */
+
+#searchTextIcon {
+    height: 35px;
+}

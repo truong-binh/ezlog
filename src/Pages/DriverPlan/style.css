@@ -1,0 +1,46 @@
+.btn {
+  margin-right: 15px;
+  margin-bottom: 5px;
+}
+
+.btnXoa {
+  float: right;
+}
+
+#noPaddingLeft {
+  padding-left: 0px;
+}
+
+@media (max-width: 1580px) {
+  .max-content {
+    width: max-content;
+  }
+}
+
+.icon-edit:hover {
+  color: #58acfa;
+}
+
+/* .cus-select {
+  border: none;
+} */
+
+/* .list-car th, td{
+  padding: 0.75rem 0.2rem 0.75rem 0.2rem !important;
+} */
+/* .css-g1d714-ValueContainer{
+  padding-right: 0px;
+  padding-left: 0px;
+}
+.date-time-input{
+  max-width: 244px;
+} */
+.list-car thead tr th{
+  /* border-right: #e5e5e5 !important;
+  border: #e5e5e5 !important; */
+  border: 1px solid #e5e5e5 !important;
+}
+
+.ant-popover{
+  z-index: 9999 !important;
+}

@@ -1,0 +1,47 @@
+/* @media (max-width: 1550px) {
+  .max-content-driver{
+      width: max-content
+  }
+} */
+.btn {
+  margin-right: 15px;
+  margin-bottom: 5px;
+}
+
+.btnXoa {
+  float: right;
+}
+
+#noPaddingLeft {
+  padding-left: 0px;
+}
+
+@media (max-width: 1580px) {
+  .max-content {
+    width: max-content;
+  }
+}
+.link {
+  font-style: italic;
+  text-decoration: underline;
+}
+
+.customers {
+  width: 300px;
+}
+.money {
+  font-style: italic;
+  /* text-decoration: underline; */
+  color: #20a8d8;
+}
+
+.hidden-close {
+  color: #a4a4a4;
+}
+.btn-free-width {
+  padding: 6px 12px !important;
+  min-width: 0 !important;
+}
+td span h5 {
+  text-align: center;
+}

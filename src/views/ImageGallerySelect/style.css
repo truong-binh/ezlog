@@ -1,0 +1,23 @@
+.ReactGridGallery_tile-viewport {
+  height: 180px !important;
+  margin: 0 !important;
+  width: 250px !important;
+}
+.ReactGridGallery_tile-viewport img {
+  width: 100% !important;
+  height: 100% !important;
+  margin-top: 0px !important;
+}
+.email-modal-image {
+  min-width: 800px !important;
+}
+.ReactGridGallery_tile-description {
+  background: rgba(225, 225, 225, 0.75) !important;
+  bottom: 0px;
+  padding-bottom: 4px;
+}
+.ReactGridGallery_tile-icon-bar div {
+  visibility: visible !important;
+  background: rgba(0, 0, 0, 0.5) !important;
+  border-radius: 50%;
+}

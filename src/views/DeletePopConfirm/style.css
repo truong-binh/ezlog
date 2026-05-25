@@ -1,0 +1,5 @@
+@media (max-width: 1550px) {
+  .max-content-driver{
+      width: max-content
+  }
+}

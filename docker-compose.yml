@@ -1,0 +1,9 @@
+version: "3.7"
+services:
+  server-client:
+    image: registry.eofactory.ai:5000/ezlog/${PREFIX_DOCKER:-dev}/server-client:${VERSION:-0.0.1}
+    build: .
+    container_name: ${PREFIX_NAME_DOCKER:-dev}_ezlog_server-client
+    working_dir: /usr/share/nginx/html/
+    ports:
+      - "${PORT_DOCKER:-1427}:80"

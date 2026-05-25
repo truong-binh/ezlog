@@ -1,0 +1,27 @@
+.fill-note-box{
+    width: 30px;
+    border-radius: 5px;
+    border: solid 1px #888;
+    position: relative;
+}
+
+.fill-row-icon{
+    color: #20A8D8;
+    font-size: 25px;
+}
+.fill-row-icon:hover{
+    cursor: pointer;
+}
+
+.span-mark-fill-row{
+    width: 0px;
+        height: 0px;
+        border-top: 8px solid transparent;
+        border-bottom: 8px solid transparent;
+        border-right: 8px solid;
+        transform: rotate(137deg);
+        transform-origin: -8% 46%;
+        top: -6px;
+        right: -9px;
+        border-radius: 5px;
+}

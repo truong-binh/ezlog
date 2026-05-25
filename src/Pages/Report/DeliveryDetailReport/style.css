@@ -1,0 +1,63 @@
+/* @media (max-width: 1550px) {
+  .max-content-driver{
+      width: max-content
+  }
+} */
+.btn {
+  margin-right: 15px;
+  margin-bottom: 5px;
+}
+
+.btnXoa {
+  float: right;
+}
+
+#noPaddingLeft {
+  padding-left: 0px;
+}
+
+@media (max-width: 1580px) {
+  .max-content {
+    width: max-content;
+  }
+}
+.link {
+  font-style: italic;
+  text-decoration: underline;
+  color: #81bef7;
+}
+
+.customers {
+  width: 300px;
+}
+.money {
+  font-style: italic;
+  /* text-decoration: underline; */
+  color: #20a8d8;
+}
+
+.hidden-close {
+  color: #a4a4a4;
+}
+.total-title {
+  text-align: center;
+  font-weight: bold;
+  font-style: italic;
+}
+
+.total-result {
+  /* text-align: center; */
+  font-weight: bold;
+}
+/* overwrite daterange picker */
+.DateRangePicker_picker {
+  z-index: 10;
+  padding-top: 4px !important;
+  padding-bottom: 3px !important;
+}
+
+.DateInput_input {
+  padding-top: 4px !important;
+  padding-bottom: 3px !important;
+}
+

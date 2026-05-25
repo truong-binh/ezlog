@@ -1,0 +1,5 @@
+.tree-hover:hover {
+    background-color: teal;
+    color: white !important;
+    cursor: pointer;
+}

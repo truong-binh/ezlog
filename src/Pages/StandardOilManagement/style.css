@@ -1,0 +1,19 @@
+.form-container {
+  padding: 20px;
+}
+
+.print-actions {
+  color: red;
+  font-size: 15px;
+}
+.print-actions:hover {
+  cursor: pointer;
+}
+.add-import-oil-actions {
+  color: red;
+  font-size: 15px;
+  margin-left: 20px;
+}
+.add-import-oil-actions:hover {
+  cursor: pointer;
+}

@@ -1,0 +1,23 @@
+.total-row {
+  font-weight: bold;
+  font-style: italic;
+}
+.table-custom {
+  overflow: auto;
+  display: block;
+  table-layout: auto;
+}
+.group-fee {
+  font-weight: bold;
+}
+.fomat_currency{
+  text-align: right;
+}
+.total-result{
+  text-align: right;
+  font-weight: bold;
+}
+
+.num-style{
+  text-align: center;
+}

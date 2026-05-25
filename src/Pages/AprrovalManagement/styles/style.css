@@ -1,0 +1,50 @@
+/* .upload-file{
+    opacity: 0;
+    background-color: transparent;
+    cursor: pointer;
+    width: 65px;
+    height: 35px;
+}
+.btn-upload{
+    font-size:  20px;
+    position: absolute;
+    top: 8px;
+    left: 22px;
+    background-color: transparent;
+}
+.upload-file-area{
+    position: relative;
+} */
+.title-img {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  display: inline;
+  margin-right: 5px;
+}
+.card-history {
+  padding: 5px;
+  margin-bottom: 0.5rem;
+}
+.email-file-attach .button-delete-file {
+  float: right;
+  display: inline-block;
+  cursor: pointer;
+}
+.name-file {
+  margin-bottom: 5px;
+}
+.email-file-attach {
+  margin-bottom: 15px;
+  font-size: 0.875rem;
+  font-style: italic;
+  color: rgb(50, 101, 229);
+}
+.text-limit-two-line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+}

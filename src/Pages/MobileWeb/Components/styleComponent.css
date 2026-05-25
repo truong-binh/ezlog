@@ -1,0 +1,32 @@
+.status {
+  margin-bottom: 30px;
+  margin-right: 0px;
+  margin-left: 0px;
+  /* padding: 5px; */
+  border-radius: 5px;
+  border: solid 1px #58d3f7;
+  background: white;
+}
+
+.hasBorder {
+  border-right: solid 1px #58d3f7;
+}
+
+.status div {
+  font-size: 10px;
+}
+.selected {
+  color: white;
+  background: #58d3f7;
+  border-right: solid 1px white;
+  border-radius: 5px;
+}
+
+.disable-style {
+  color: black;
+  background: #eee;
+}
+
+.logout:hover {
+  color: red;
+}

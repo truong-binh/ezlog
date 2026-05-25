@@ -1,0 +1,1431 @@
+import React from "react";
+import { connect } from "react-redux";
+import { Link } from "react-router-dom";
+import { toast } from "react-toastify";
+import {
+  Badge,
+  Button,
+  Card,
+  CardBody,
+  CardHeader,
+  Col,
+  Input,
+  InputGroup,
+  InputGroupAddon,
+  Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
+  Row,
+} from "reactstrap";
+import { exportExcel, getEmployeesByPosition } from "actions";
+import {
+  getDriverSalaryInfo,
+  getDriverSalaryInfoAll,
+  handelChangeValueInputDriverSalary,
+  handelDetailDriverSalary,
+  lockSalaryInfo,
+  updateDriverSalaryInfo,
+} from "actions/driverSalaryInfo";
+import {
+  getAllSettingInfo,
+  getSettingInfoByGroupId,
+} from "actions/settingInfo.js";
+import { fetchSetupDialogColumns } from "actions/setupDialogAction.js";
+import { message, Select, Tooltip } from "antd";
+import { getItem } from "commons/export/utils";
+import { convertToNumber } from "commons/formatedNumber";
+import { GetAllDataDowload } from "commons/GetAllDataDowload";
+import { getValue, normalizeToOptions } from "commons/SelectUtils";
+import {
+  combinePlateNo,
+  composeDriverName,
+  customerFunctions,
+  formmatDateToDDMMYYYYY,
+  getMathByFomule,
+  getModeSettings,
+  isEmptyArray,
+  isNull,
+  mapValueToFieldReport,
+} from "commons/utils";
+import {
+  fommatCurrency,
+  getMessageValidate,
+  validateEditableField,
+} from "commons/ValidateEditable";
+import {
+  CALCULATE_DRIVER_SALARY_METHOD,
+  GROUP_SETTING_INFOS,
+  JOB_POSITION,
+  TIME_SHOW_ALERT_MESS,
+  WORK_GROUP,
+} from "const/common";
+import { styleWithCard, styleWithScrollTable } from "const/styleConstant";
+import HearderCardTitleAndZoom from "containers/HeaderCardTitleAndZoom";
+import { isAfter } from "date-fns";
+import httpClient from "HttpClient";
+import moment from "moment";
+import ConfigForm from "Pages/Report/DriverIncome/configForm";
+import qs from "query-string";
+import { isUserInWorkingGroup } from "services/utils";
+import {
+  getAllVehiclesByCompany,
+  getTractorTrailerByPrimaryCompany,
+  getVehiclesOfMainCompany,
+} from "services/vehicle";
+import CustomizePaginationNew from "views/CustomizePaginationNew";
+import SetupDialog from "views/SetupDialog";
+import { CustomBtn } from "views/UtitButton/CustomBtn";
+
+import {
+  fakeData,
+  passParamsFuncsTypeNumber,
+  passParamsFuncsTypeText,
+  renderFieldEditContent,
+  stylesField,
+  TYPE_NUMBER,
+  TYPE_PRICE,
+  TYPE_TEXT,
+} from "./utils";
+import { EditOutlined, LockOutlined, SaveOutlined, SettingOutlined, UnlockOutlined } from '@ant-design/icons';
+
+import "react-dates/lib/css/_datepicker.css";
+import "react-toastify/dist/ReactToastify.css";
+import "Pages/Report/Form/react_dates_overrides.css";
+import "./style.css";
+
+const CustomizeTable = React.lazy(
+  () => import("../../../views/CustomizeTable/CustomizeTable"),
+);
+
+const columnInput = [
+  "Allowance",
+  "UnionFees",
+  "SocialInsurance",
+  "OwedOil",
+  "GuaranteeFees",
+  "MinimumWage",
+];
+// không xóa biến không dùng đến ở màn hình này
+class DriverIncome extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      loading: true,
+      screenName: `DriverIncome`,
+      isShowModal: false,
+      modalData: {},
+      searchPayload: {
+        value: "",
+        month: moment().format("YYYY-MM"),
+      },
+      showExitPrompt: false,
+      monthValue: moment().format("YYYY-MM"),
+      isShowModalConfirm: false,
+      isLockCheckinModalVisible: false,
+      typeModal: "",
+      lockId: null,
+      aggregations: [],
+      driver: null,
+      disableExcel: false,
+      dataExcel: null,
+      isShowModalConfigConst: false,
+      vehicles: [],
+      isHavePermissionChangeSalaryActions: false,
+    };
+  }
+
+  componentDidMount() {
+    this.getVehicles();
+    this.checkPermissionChange();
+    this.props
+      .getEmployeesByPosition(JOB_POSITION.DRIVER)
+      .then((res) => {
+        const driver = res?.value?.data?.data || [];
+        this.setDefaultUrlParams(driver);
+      })
+      .catch(() => {
+        this.setDefaultUrlParams();
+      });
+    Promise.all([
+      this.props.fetchSetupDialogColumns("DriverIncome"),
+      this.props.getAllSettingInfo(),
+      // this.setDefaultUrlParams()
+    ])
+      .then((res) => {})
+      .catch((err) => {
+        toast.error(this.props.alertMessage, {
+          position: toast.POSITION.TOP_CENTER,
+          autoClose: TIME_SHOW_ALERT_MESS,
+        });
+      });
+  }
+
+  getVehicles = () => {
+    getVehiclesOfMainCompany().then((res) => {
+      this.setState({
+        vehicles: normalizeToOptions(res?.data?.data ?? [], combinePlateNo),
+      });
+    });
+  };
+
+  checkPermissionChange = async () => {
+    const isHavePermission = await isUserInWorkingGroup(
+      localStorage.getItem("userId"),
+      WORK_GROUP.SALARY_MANAGEMENT,
+    );
+    this.setState({ isHavePermissionChangeSalaryActions: isHavePermission });
+  };
+
+  componentWillReceiveProps(nextProps) {
+    if (
+      this.props.displayColumnInfos !== nextProps.displayColumnInfos &&
+      nextProps.displayColumnInfos?.length
+    ) {
+      const aggregationColumns = nextProps.displayColumnInfos.filter(
+        (item) => item.Formula === "sum",
+      );
+      const aggregations = aggregationColumns.map((item) => {
+        const aggregation = {
+          index: item.index,
+          func: item.Formula,
+        };
+        if (columnInput.includes(item?.index)) {
+          aggregation.getValue = functionGetValueInput;
+        }
+        return aggregation;
+      });
+      this.setState({ aggregations });
+    }
+  }
+
+  //   componentWillUnmount() {
+  //     window.removeEventListener('beforeunload', this.handleUnload);
+  //   }
+
+  //   handleUnload(event) {
+  //     event.preventDefault();
+  //     return (event.returnValue = 'Are you sure you want to exit?');
+  //   }
+
+  renderSetupDialog() {
+    return (
+      <div>
+        <SetupDialog
+          isShowModal={this.state.isShowSetupModal}
+          screenName={this.state.screenName}
+          handleCloseModal={() => this.handleCloseSetupModal()}
+        />
+      </div>
+    );
+  }
+
+  openPopUpConfig = () => {
+    this.setState({ isShowModalConfigConst: true });
+  };
+
+  closePopUpConfig = () => {
+    this.setState({ isShowModalConfigConst: false });
+  };
+
+  onClickSetup = () => {
+    this.setState({
+      isShowSetupModal: true,
+    });
+  };
+
+  exportExel = async (drivers = this.state, page = 1) => {
+    // downloadExcel(
+    //   `${this.state.screenName}TableData`,
+    //   `BÁO CÁO TỔNG HỢP LƯƠNG_${this.state.searchPayload.month}.xlsx`,
+    //   'Data',
+    //   this.props.columnInfos,
+    //   `Báo cáo tổng hợp lương ${this.state.searchPayload.month}`,
+    //   this.props.dataItems
+    // );
+    try {
+      const params = {
+        monthYear: drivers?.monthValue || null,
+        driverId: drivers.driver?.value || null,
+        Page: page || 1,
+        PageSize: 500,
+      };
+
+      const resultsAll = await GetAllDataDowload(
+        params,
+        this.props?.getDriverSalaryInfoAll,
+      );
+      const onChangeFunc = this.onChangeRenderField;
+      this.props.exportExcel({
+        data: this.renderFieldDataSources(resultsAll, onChangeFunc, true),
+        displayColumnInfos: this.props.columns,
+        sheetName: `BÁO CÁO TỔNG HỢP LƯƠNG_${drivers.searchPayload.month ?? moment().format("YYYY-MM")}`,
+        title: `BÁO CÁO TỔNG HỢP LƯƠNG_${drivers.searchPayload.month ?? moment().format("YYYY-MM")}`,
+        companyInfo: this.props.dataItems,
+        // formulas: aggregations
+      });
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
+  renderCardHeader() {
+    const { isDisplayBtnSave, isDisableBtnSave } = this.props;
+    return (
+      <div>
+        <Row>
+          <Col md="4" xs="4">
+            <HearderCardTitleAndZoom title="Tổng hợp lương" />
+          </Col>
+          <Col md="8" xs="8">
+            <div className="d-flex" style={{ float: "right" }}>            
+              <Tooltip title="Chốt lương tất cả LX">
+                <Button
+                  className="btn-primary"
+                  onClick={() => this.lockAllInfoSalary()}
+                >
+                  <LockOutlined/> Chốt lương
+                </Button>
+              </Tooltip>
+
+              <Tooltip title="Chốt công tất cả LX">
+                <Button
+                  className="btn-primary"
+                  onClick={() => this.handleLockAllCheckinDay()}
+                >
+                  <LockOutlined /> Chốt công
+                </Button>
+              </Tooltip>
+              <Tooltip title="Tính lại lương theo hệ số tính chi phí BHXH, Công đoàn trong thời gian áp dụng">
+                <Button
+                  className="btn-primary"
+                  onClick={this.openPopUpConfig}
+                >
+                  <EditOutlined/> Cập nhật lương
+                </Button>
+              </Tooltip>
+              {isDisplayBtnSave && (
+                <Button
+                  className="btn-primary"
+                  onClick={() => this.onSaveData()}
+                  disabled={isDisableBtnSave}
+                >
+                  <SaveOutlined/> Lưu
+                </Button>
+              )}
+              <CustomBtn
+                disabled={this.state.disableExcel}
+                onHandleClick={() => {
+                  this.exportExel();
+                }}
+              />
+
+              <Tooltip title="Cài đặt">
+                <Button
+                  className="second-btn"
+                  onClick={this.onClickSetup}
+                >
+                  <SettingOutlined/>
+                </Button>
+              </Tooltip>
+            </div>
+          </Col>
+        </Row>
+      </div>
+    );
+  }
+
+  openModalConfirmLock(typeModal, lockId) {
+    this.setState({
+      isShowModalConfirm: !this.state.isShowModalConfirm,
+      lockId: lockId,
+      typeModal,
+    });
+  }
+
+  handleOpenModalConfirm() {
+    this.setState({
+      isShowModalConfirm: !this.state.isShowModalConfirm,
+    });
+  }
+
+  handleCloseModalConfirm() {
+    this.setState({
+      isShowModalConfirm: false,
+    });
+  }
+
+  onHandleDateChange(e) {
+    if (e.target.value) {
+      const selectMonth = e.target.value;
+      var month = selectMonth ? moment(selectMonth) : moment();
+      month = month ? month.format("YYYY-MM") : "";
+      // const startDate = m.startOf('month').format('YYYY-MM-DD');
+      // let endDate = '';
+      // // if current month, enddate = current date
+      // if (m.month() === moment().month()) {
+      //   endDate = moment().format('YYYY-MM-DD');
+      // } else {
+      //   endDate = m.endOf('month').format('YYYY-MM-DD');
+      // }
+      this.setState(
+        {
+          monthValue: month,
+          searchPayload: {
+            ...this.state.searchPayload,
+            month: month,
+          },
+        },
+        () => {
+          this.onSearch();
+        },
+      );
+    } else {
+      this.setState(
+        {
+          monthValue: month,
+          searchPayload: {
+            ...this.state.searchPayload,
+            month: "",
+          },
+        },
+        () => {
+          this.onSearch();
+        },
+      );
+    }
+  }
+
+  changePageData = (pageNo, pageSize) => {
+    // change page data
+    this.onSearch(pageNo, this.state.driver, this.state.monthValue, pageSize);
+  };
+
+  setUrlParams(payload, pageNo) {
+    const pathname = this.props.location.pathname;
+    this.props.history.push({
+      pathname: pathname,
+      search:
+        "?" + new URLSearchParams({ ...payload, page: pageNo }).toString(),
+    });
+  }
+
+  setDefaultUrlParams(drivers = this.props.driver) {
+    // set default search params
+    const search = this.props.location.search;
+    const { driverId, page = 1, monthYear } = qs.parse(search);
+    const driver = drivers.find((item) => item.Id == driverId) || null;
+    if (driver) {
+      driver.value = driver.Id;
+      driver.label = composeDriverName(driver);
+    }
+    this.setState({
+      driver,
+      monthValue: monthYear ?? this.state.monthValue,
+      searchPayload: {
+        ...this.state.searchPayload,
+        month: monthYear ?? this.state.monthValue,
+      },
+    });
+    const promise = new Promise((resolve) => {
+      setTimeout(
+        () =>
+          this.onSearch(page, driver, monthYear).then((res) => resolve(res)),
+        1000,
+      );
+    });
+    return promise;
+  }
+
+  onSearch(
+    pageNo = 1,
+    driver = this.state.driver,
+    month = this.state.monthValue,
+    pageSize = parseInt(import.meta.env.REACT_APP_DEFAULT_PAGE_SIZE),
+  ) {
+    // search
+    this.setState({ monthValue: this.state.searchPayload.month });
+    const driverId = getValue(driver) || "";
+    const monthYear = month || moment().format("YYYY-MM");
+    this.setUrlParams({ driverId, monthYear }, pageNo);
+    return this.props
+      .getDriverSalaryInfo(
+        pageNo,
+        pageSize,
+        monthYear,
+        driverId,
+      )
+      .then((res) => {})
+      .catch((err) => {
+        toast.error(this.props.alertMessage, {
+          position: toast.POSITION.TOP_CENTER,
+          autoClose: TIME_SHOW_ALERT_MESS,
+        });
+      });
+  }
+
+  onChangeSearchValue = (e) => {
+    this.setState({
+      searchPayload: {
+        ...this.state.searchPayload,
+        value: e.target.value,
+      },
+    });
+  };
+
+  renderHeaderTable = () => {
+    return (
+      <Row className="align-items-center mb-3">
+        <Col lg={4} md={6} sm={12}>
+            <Input
+              type="month"
+              // defaultValue={moment().format('YYYY-MM')}
+              max={moment().format("YYYY-MM")}
+              onChange={(e) => this.onHandleDateChange(e)}
+              value={this.state.monthValue}
+            />
+        </Col>
+      </Row>
+    );
+  };
+
+  renderPagination() {
+    return (
+      <Row>
+        <Col sm={12}>
+          <InputGroup className="header-table-actions-and-paging">
+            <CustomizePaginationNew 
+              onChange={(page, pageSize) => this.changePageData(page, pageSize)} 
+              onShowSizeChange={(page, pageSize) => this.changePageData(page, pageSize)}
+              {...this.props.pagination}
+            />
+          </InputGroup>
+        </Col>
+      </Row>
+    )
+  }
+
+  renderModalConfirm() {
+    return (
+      <Modal
+        backdrop="static"
+        isOpen={this.state.isShowModalConfirm}
+        toggle={() => this.handleOpenModalConfirm()}
+      >
+        <ModalHeader toggle={() => this.handleOpenModalConfirm()}>
+          Xác nhận chốt lương lái xe {this.state.monthValue}
+        </ModalHeader>
+        <ModalBody>
+          {this.state.typeModal === "all"
+            ? "Đóng hết các thông tin lương . Bạn chắc chắn?"
+            : "Bạn sẽ không chỉnh sửa được nội dung. Bạn chắc chắn ?"}
+        </ModalBody>
+        <ModalFooter>
+          <Button color="success" onClick={this.onConfirm}>
+            Xác nhận
+          </Button>{" "}
+          <Button color="secondary" onClick={() => this.handleCloseModalConfirm()}>
+            Đóng
+          </Button>
+        </ModalFooter>
+      </Modal>
+    );
+  }
+
+  onHandleSubmitConfigSalary = (payload) => {
+    const params = {
+      SocialInsuranceRate: parseFloat(payload?.SocialInsuranceRate ?? 0),
+      TradeUnionFeeRate: parseFloat(payload?.TradeUnionFeeRate ?? 0),
+      monthYear: payload?.monthYear?.map((el) => getValue(el)).join(","),
+    };
+    httpClient
+      .put("/employeeinfo/SalarySummary/refresh", null, { params })
+      .then(() => {
+        toast.info("Cập nhật thông tin thành công !", {
+          position: toast.POSITION.TOP_CENTER,
+          autoClose: TIME_SHOW_ALERT_MESS,
+        });
+        this.onSearch();
+        this.closePopUpConfig();
+      })
+      .catch(() => {
+        toast.error("Cập nhật thông tin thất bại !", {
+          position: toast.POSITION.TOP_CENTER,
+          autoClose: TIME_SHOW_ALERT_MESS,
+        });
+      });
+  };
+
+  renderModalConfig() {
+    return (
+      <Modal backdrop="static" isOpen={this.state.isShowModalConfigConst}>
+        <ModalHeader>Cập nhật lương</ModalHeader>
+        <ModalBody>
+          <ConfigForm
+            handleCloseModal={this.closePopUpConfig}
+            onHandleSubmit={this.onHandleSubmitConfigSalary}
+          />
+        </ModalBody>
+      </Modal>
+    );
+  }
+
+  renderModalLockCheckin() {
+    return (
+      <Modal backdrop="static" isOpen={this.state.isLockCheckinModalVisible}>
+        <ModalHeader>
+          Xác nhận chốt công lái xe {this.state.monthValue}
+        </ModalHeader>
+        <ModalBody>Đóng hết các thông tin công . Bạn chắc chắn?</ModalBody>
+        <ModalFooter>
+          <Button color="success" onClick={() => this.lockAllCheckinDay()}>
+            Xác nhận
+          </Button>{" "}
+          <Button
+            color="secondary"
+            onClick={() => this.setState({ isLockCheckinModalVisible: false })}
+          >
+            Đóng
+          </Button>
+        </ModalFooter>
+      </Modal>
+    );
+  }
+
+  handleCloseSetupModal = () => {
+    this.setState({
+      isShowSetupModal: false,
+    });
+  };
+
+  onClickLockInfo(item) {
+    this.openModalConfirmLock("item", item.Id + "");
+  }
+
+  lockAllInfoSalary() {
+    this.openModalConfirmLock("all", null);
+  }
+
+  handleLockAllCheckinDay() {
+    this.setState({
+      isLockCheckinModalVisible: true,
+    });
+  }
+
+  onConfirm = () => {
+    this.lockInfoSalary(this.state.lockId, this.state.monthValue);
+  };
+
+  lockAllCheckinDay() {
+    const monthYear = moment().format("YYYY-MM-DD");
+    httpClient
+      .put(`/TimeSheet/lockTotalWorkdays?monthYear=${monthYear}`)
+      .then((res) => {
+        toast.info("Cập nhật thông tin thành công !", {
+          position: toast.POSITION.TOP_CENTER,
+          autoClose: TIME_SHOW_ALERT_MESS,
+        });
+        this.onSearch(1);
+        this.handleCloseModalConfirm();
+      })
+      .catch((err) => {
+        toast.error("Cập nhật thông tin thất bại !", {
+          position: toast.POSITION.TOP_CENTER,
+          autoClose: TIME_SHOW_ALERT_MESS,
+        });
+      });
+  }
+
+  onChangeRenderField = (
+    value,
+    fieldName,
+    index,
+    lengthValidate,
+    validateFuncs,
+    type,
+    item,
+    isAcceptNegative,
+  ) => {
+    // const fieldAcceptNegative = ['Other'];
+
+    value = value + "";
+    let validateMessage = undefined;
+    let valueUpdate = value;
+    if (type !== TYPE_TEXT) {
+      if (value === "-") {
+        valueUpdate = isAcceptNegative ? valueUpdate : 0;
+      } else {
+        // const isAcceptNegative = fieldAcceptNegative.includes(fieldName);
+        const isNegative = value.startsWith("-");
+        const positiveValue =
+          isNegative && isAcceptNegative ? value.slice(1) : value;
+        const valueCheckValidate = [positiveValue, lengthValidate];
+        const validateResult = validateEditableField(
+          validateFuncs,
+          valueCheckValidate,
+        );
+        validateMessage = getMessageValidate(validateResult);
+        if (type === TYPE_NUMBER && !validateMessage) {
+          //if empty string
+          valueUpdate =
+            valueUpdate === "" && isAcceptNegative ? valueUpdate : 0;
+          //if positive or negative number
+          valueUpdate =
+            valueUpdate !== ""
+              ? isNegative
+                ? 0 - convertToNumber(positiveValue)
+                : convertToNumber(positiveValue)
+              : valueUpdate;
+        }
+      }
+    }
+    const dataEdit = {
+      value: valueUpdate,
+      fieldName: fieldName,
+      index: index,
+      id: item.Id,
+      message: validateMessage,
+      type: type,
+      item: item,
+      isEditable: true,
+      isAcceptNegative,
+    };
+    this.props.handelChangeValueInputDriverSalary(
+      dataEdit,
+      type,
+      isAcceptNegative,
+    );
+  };
+
+  mapDataSubmit(data) {
+    const results = data.map((el) => {
+      return {
+        ...el,
+        Other: el?.Other ?? 0,
+        Oil: el?.Oil ?? 0,
+        Security: el?.Security ?? 0,
+      };
+    });
+    return results;
+  }
+
+  onSaveData() {
+    const dataSubmit = this.props.listPerPage.filter((el) => {
+      return el.isEditable === true;
+    });
+    const mapDataSubmit = this.mapDataSubmit(dataSubmit);
+    const payloads = mapDataSubmit.map((el) => ({
+      employeeId: el.Id,
+      monthYear: this.state.searchPayload.month ?? moment().format("YYYY-MM"),
+      oil: el.Oil || 0,
+      security: el.Security || 0,
+      other: el.Other || 0,
+      inventoryMoney: el.InventoryMoney || 0,
+      allowance: convertToNumber(el.Allowance || 0),
+      basicSalary: convertToNumber(el.BasicSalary || 0),
+      note: el.Note || "",
+      tradeUnionFee: el.TradeUnionFee || 0,
+      socialInsurance: el.SocialInsurance || 0,
+      advanceMoney: el.AdvanceMoney || 0,
+      CustomerNote: el.CustomerNote || "",
+      TractorTrailerId: el?.TractorTrailerInfo?.Id,
+    }));
+    const mapPromise = payloads.map((params) => {
+      return this.props.updateDriverSalaryInfo(params);
+      //   return httpClient.put(
+      //     `/employeeinfo/updatePayroll?employeeId=${el.Id}&monthYear=${this.state.searchPayload.month}&oil=${el.Oil}&security=${el.Security}&other=${el.Other}`
+      //   );
+    });
+    Promise.all(mapPromise)
+      .then((res) => {
+        toast.info("Cập nhật thông tin thành công !", {
+          position: toast.POSITION.TOP_CENTER,
+          autoClose: TIME_SHOW_ALERT_MESS,
+        });
+        this.onSearch(1);
+      })
+      .catch((err) => {
+        toast.error("Cập nhật thông tin thất bại !", {
+          position: toast.POSITION.TOP_CENTER,
+          autoClose: TIME_SHOW_ALERT_MESS,
+        });
+      });
+  }
+
+  fomatMoney(money) {
+    if (!money) return 0;
+    return fommatCurrency(money);
+  }
+
+  renderSalaryByModeSetting(mode, valueWithMode, valueNormal) {
+    if (mode) {
+      return this.fomatMoney(valueWithMode);
+    } else {
+      return this.fomatMoney(valueNormal);
+    }
+  }
+
+  preClick = (item) => {
+    this.props.handelDetailDriverSalary(item);
+  };
+
+  returnFlatSalary(driverSalaryMode, item) {
+    switch (driverSalaryMode) {
+      case "1":
+        return Math.round(item?.EmployeeInfo?.BasicSalary) ?? 0;
+      /*case '3':
+        return item.ContractualWage ? item.ContractualWage : 0;*/
+      case "4":
+        return Math.round(item.FlatSalary) ?? 0;
+      default:
+        return 0;
+    }
+  }
+
+  filterOption = (input, option) =>
+    (option?.label ?? "").toLowerCase().includes(input.toLowerCase());
+
+  changeVehicle = (v, item) => {
+    if (!this.state.isHavePermissionChangeSalaryActions) {
+      message.warning(
+        "Bạn không có quyền chỉnh sửa chức năng này. Vui lòng liên hệ Admin",
+      );
+      return;
+    }
+    if (!v) return;
+    const search = this.props.location.search;
+    const { monthYear } = qs.parse(search);
+    const params = {
+      employeeId: item?.Id,
+      tractorTrailerId: item?.TractorTrailerInfo?.Id,
+      monthYear,
+      newTractorTrailerId: v,
+    };
+    httpClient
+      .put("/EmployeeInfo/updateTractorTrailer", null, { params })
+      .then(() => {
+        this.onSearch(1);
+      })
+      .catch((err) => {
+        message.error("Có lỗi xảy ra vui lòng thử lại sau");
+      });
+  };
+
+  renderFieldDataSources(reports, onChangeFunc, isExportEx = false) {
+    const driverSalaryMode = getModeSettings(
+      this.props.dataItems,
+      GROUP_SETTING_INFOS.Salary_Method_Type.GroupId,
+      GROUP_SETTING_INFOS.Salary_Method_Type.Name,
+    );
+    const unionFeeMode = getModeSettings(
+      this.props.dataItems,
+      GROUP_SETTING_INFOS.UnionFee_Method_Type.GroupId,
+      GROUP_SETTING_INFOS.UnionFee_Method_Type.Name,
+    );
+
+    const calculateDriverSalaryByRoute =
+      driverSalaryMode !== CALCULATE_DRIVER_SALARY_METHOD.Normal;
+    const calculateDriverSalaryByMinhHai =
+      driverSalaryMode === CALCULATE_DRIVER_SALARY_METHOD.MinhHai;
+    if (isNull(reports) || isEmptyArray(reports) || !this.props.pagination)
+      return [];
+    const reportsFilter = reports.filter((item) => {
+      return (
+        item.AlreadySalary ||
+        item.ContractualWage +
+          (item.TradeUnionFee +
+            item.SocialInsurance +
+            item.InventoryMoney +
+            item.Security +
+            item.Other +
+            item.Allowance +
+            item?.EmployeeInfo?.BasicSalary) !==
+          0
+      );
+    });
+
+    // không xóa biến không dùng đến ở màn hình này
+    const result = reportsFilter.map((item, i) => {
+      item.BasicSalary =
+        item?.BasicSalary ?? item?.EmployeeInfo?.BasicSalary ?? 0;
+      const flatSalaryByMonth =
+        item?.BasicSalary ?? item?.EmployeeInfo?.BasicSalary ?? 0;
+      const daysInMonth = moment(this.state.searchPayload.month).daysInMonth();
+      const flatSalaryByRoute = item.ContractWage ?? item.ContractualWage ?? 0;
+      const flatSalary = calculateDriverSalaryByRoute
+        ? flatSalaryByRoute
+        : flatSalaryByMonth;
+      const isHaveAllowance = item.Allowance !== null && item.Allowance > 0;
+      const hardSalary = this.returnFlatSalary(driverSalaryMode, item);
+      const allowance = isHaveAllowance
+        ? item.Allowance
+        : item.EmployeeInfo.Allowance || 0;
+      const inventoryMoney = item.InventoryMoney ? item.InventoryMoney : 0;
+      const tradeUnionFee = unionFeeMode === "0" ? 0 : item.TradeUnionFee;
+      const socialInsurance = item.SocialInsurance ? item.SocialInsurance : 0;
+      const oil = item.Oil ? Number(item.Oil) : 0;
+      const sercurity = item.Security ? Number(item.Security) : 0;
+      const other = item.Other && Number(item.Other) ? item.Other : 0;
+      const advanceMoney = item.AdvanceMoney ?? 0;
+      const EmployeeInfo = item?.EmployeeInfo;
+      const Allowance = item?.Allowance;
+      const DayOffCount = item?.DayOffCount;
+      const DayOff = item?.DayOff;
+      const totalSalary = Math.round(
+        customerFunctions(
+          {
+            ...item,
+            flatSalaryByMonth,
+            daysInMonth,
+            flatSalaryByRoute,
+            flatSalary,
+            isHaveAllowance,
+            hardSalary,
+            allowance,
+            inventoryMoney,
+            tradeUnionFee,
+            socialInsurance,
+            oil,
+            sercurity,
+            other,
+            advanceMoney,
+            EmployeeInfo,
+            Allowance: convertToNumber(Allowance),
+            BasicSalary: convertToNumber(item?.BasicSalary),
+            DayOffCount,
+            DayOff,
+          },
+          mapValueToFieldReport(this.props.dataItems, "Salary_Formula"),
+        ),
+      );
+      // console.log(this.props.dataItems);
+      // calculateDriverSalaryByMinhHai
+      //   ? this.returnTotalSalaryType5(flatSalaryByMonth, allowance, item?.DayOff)
+      //   : flatSalary + allowance + hardSalary;
+      const totalLoss =
+        tradeUnionFee +
+        inventoryMoney +
+        socialInsurance +
+        oil +
+        sercurity +
+        other;
+      const totalNetSalary = totalSalary - totalLoss - advanceMoney;
+      const salary = totalSalary - totalLoss;
+      const disable = item.AlreadySalary;
+      const GuaranteeExpried = item.EmployeeInfo.GuaranteeExpried
+        ? new Date(item.EmployeeInfo.GuaranteeExpried)
+        : null;
+      const GuaranteeStartDate = item.EmployeeInfo.GuaranteeStartDate
+        ? new Date(item.EmployeeInfo.GuaranteeStartDate)
+        : null;
+      const checkDateValid =
+        GuaranteeExpried &&
+        isAfter(GuaranteeExpried, new Date()) &&
+        (!GuaranteeStartDate || isAfter(new Date(), GuaranteeStartDate));
+      const GuaranteeFees = checkDateValid
+        ? item.EmployeeInfo.MonthlyAmortization
+        : "";
+      const BankAccount = item.EmployeeInfo.BankAccountName ?? "";
+      const BankAccountNo = item.EmployeeInfo.BankAccountNo ?? "";
+      const PlateNo = combinePlateNo(item?.TractorTrailerInfo);
+      return {
+        ...item,
+        PlateNo: isExportEx ? (
+          PlateNo
+        ) : (
+          <Select
+            showSearch
+            optionFilterProp="children"
+            filterOption={this.filterOption}
+            style={{ width: "100%" }}
+            options={this.state.vehicles}
+            defaultValue={item?.TractorTrailerInfo?.Id}
+            disabled={disable}
+            onChange={(v) => this.changeVehicle(v, item)}
+          />
+        ),
+        Salary: fommatCurrency(salary),
+        STT:
+          i +
+          1 +
+          this.props.pagination.pageSize * (this.props.pagination.pageNo - 1),
+        BankAccount,
+        BankAccountNo,
+        DriverName: item?.Name ?? "",
+        //FlatSalary: this.renderSalaryByModeSetting(calculateDriverSalaryByRoute, flatSalaryByRoute, flatSalaryByMonth),
+        FlatSalary: this.fomatMoney(flatSalary),
+        Allowance: renderFieldEditContent(
+          item,
+          i,
+          "Allowance",
+          onChangeFunc,
+          passParamsFuncsTypeNumber,
+          TYPE_PRICE,
+          stylesField,
+          disable,
+        ),
+        AllowanceText: Allowance,
+        AdvanceMoney: renderFieldEditContent(
+          item,
+          i,
+          "AdvanceMoney",
+          onChangeFunc,
+          passParamsFuncsTypeNumber,
+          TYPE_PRICE,
+          stylesField,
+          disable,
+        ),
+        TotalSalary: fommatCurrency(totalSalary),
+        UnionFees: renderFieldEditContent(
+          item,
+          i,
+          "TradeUnionFee",
+          onChangeFunc,
+          passParamsFuncsTypeNumber,
+          TYPE_PRICE,
+          stylesField,
+          disable,
+          false,
+          unionFeeMode,
+        ),
+        CustomerNote: renderFieldEditContent(
+          item,
+          i,
+          "CustomerNote",
+          onChangeFunc,
+          passParamsFuncsTypeText,
+          TYPE_TEXT,
+          stylesField,
+          disable,
+        ),
+        // GoodsMoney: renderFieldEditContent(
+        //   item,
+        //   i,
+        //   'InventoryMoney',
+        //   onChangeFunc,
+        //   passParamsFuncsTypeNumber,
+        //   TYPE_PRICE,
+        //   stylesField,
+        //   disable
+        // ),
+        GoodsMoney: (
+          <React.Fragment>
+            <Link
+              className="link"
+              to={`/driver-management/driver-income/product-loss/${item.Id}/${
+                this.state.monthValue ?? moment().format("YYYY-MM")
+              }/${item.AlreadySalary}`}
+              onClick={() => this.preClick(item)}
+            >
+              {fommatCurrency(item.InventoryMoney)}
+            </Link>
+          </React.Fragment>
+        ),
+        TotalReduceMoney: fommatCurrency(Math.round(totalLoss)),
+        NetSalary: (
+          <React.Fragment>
+            <Link
+              className="link"
+              to={`/driver-management/driver-income/salary/${item.Id}/${
+                this.state.monthValue ?? moment().format("YYYY-MM")
+              }`}
+              onClick={() => this.preClick(item)}
+            >
+              {fommatCurrency(Math.round(totalNetSalary))}
+            </Link>
+          </React.Fragment>
+        ),
+        SocialInsurance: renderFieldEditContent(
+          item,
+          i,
+          "SocialInsurance",
+          onChangeFunc,
+          passParamsFuncsTypeNumber,
+          TYPE_PRICE,
+          stylesField,
+          disable,
+        ),
+        SocialInsuranceText: item.SocialInsurance,
+        OwedOil: renderFieldEditContent(
+          item,
+          i,
+          "Oil",
+          onChangeFunc,
+          passParamsFuncsTypeNumber,
+          TYPE_PRICE,
+          stylesField,
+          disable,
+        ),
+        GuaranteeFees: renderFieldEditContent(
+          item,
+          i,
+          "Security",
+          onChangeFunc,
+          passParamsFuncsTypeNumber,
+          TYPE_PRICE,
+          stylesField,
+          disable,
+        ),
+        OtherFees: (
+          <React.Fragment>
+            <Link
+              className="link"
+              to={`/driver-management/driver-income/other-money/${item.Id}/${
+                this.state.monthValue ?? moment().format("YYYY-MM")
+              }/${item.AlreadySalary}`}
+              onClick={() => this.preClick(item)}
+            >
+              {fommatCurrency(item.Other)}
+            </Link>
+          </React.Fragment>
+        ),
+        Note: <span style={{ whiteSpace: "pre-line" }}>{item.Note}</span>,
+        actions: this.renderActions(item),
+        Status: item.HasReceivedSalary ? (
+          <Badge color="success"> Đã nhận lương</Badge>
+        ) : (
+          ""
+        ),
+        DateConfirm: formmatDateToDDMMYYYYY(item.ReceivingSalaryDate),
+        MinimumWage: renderFieldEditContent(
+          item,
+          i,
+          "BasicSalary",
+          onChangeFunc,
+          passParamsFuncsTypeNumber,
+          TYPE_PRICE,
+          stylesField,
+          disable,
+        ),
+        // MinimumWage: fommatCurrency(flatSalaryByMonth),
+        HardSalary: fommatCurrency(hardSalary),
+        Seniority: renderFieldEditContent(
+          item,
+          i,
+          "Seniority",
+          onChangeFunc,
+          passParamsFuncsTypeNumber,
+          TYPE_PRICE,
+          stylesField,
+          disable,
+        ),
+        Workdays: renderFieldEditContent(
+          item,
+          i,
+          "Workdays",
+          onChangeFunc,
+          passParamsFuncsTypeNumber,
+          TYPE_PRICE,
+          stylesField,
+          disable,
+        ),
+        ActualSalary: fakeData(),
+        NumberOfTrips: renderFieldEditContent(
+          item,
+          i,
+          "NumberOfTrips",
+          onChangeFunc,
+          passParamsFuncsTypeNumber,
+          TYPE_PRICE,
+          stylesField,
+          disable,
+        ),
+        PerformanceBasedPay: fakeData(),
+        Reward: renderFieldEditContent(
+          item,
+          i,
+          "Reward",
+          onChangeFunc,
+          passParamsFuncsTypeNumber,
+          TYPE_PRICE,
+          stylesField,
+          disable,
+        ),
+        NetSalary: fakeData(),
+        Paid: renderFieldEditContent(
+          item,
+          i,
+          "Paid",
+          onChangeFunc,
+          passParamsFuncsTypeNumber,
+          TYPE_PRICE,
+          stylesField,
+          disable,
+        ),
+        PayInCash: fakeData(),
+        SocialInsuranceFirm: fakeData(),
+        PayrollSum: fakeData(),
+      };
+    });
+    return result;
+  }
+
+  lockInfoSalary = (id, month) => {
+    this.props
+      .lockSalaryInfo(month, id)
+      .then((res) => {
+        toast.info("Cập nhật thông tin thành công !", {
+          position: toast.POSITION.TOP_CENTER,
+          autoClose: TIME_SHOW_ALERT_MESS,
+        });
+        this.onSearch(1);
+        this.handleCloseModalConfirm();
+      })
+      .catch((err) => {
+        toast.error("Cập nhật thông tin thất bại !", {
+          position: toast.POSITION.TOP_CENTER,
+          autoClose: TIME_SHOW_ALERT_MESS,
+        });
+      });
+  };
+
+  onClickUnLockInfo = (item) => {
+    if (!this.state.isHavePermissionChangeSalaryActions) {
+      message.warning(
+        "Bạn không có quyền chỉnh sửa chức năng này. Vui lòng liên hệ Admin",
+      );
+      return;
+    }
+    const search = this.props.location.search;
+    const { monthYear } = qs.parse(search);
+    httpClient
+      .put("/EmployeeInfo/updateAllAlreadySalaryV2", null, {
+        params: {
+          monthYear,
+          driverId: item?.Id,
+          status: false,
+          carId: item?.TractorTrailerInfo?.Id,
+        },
+      })
+      .then(() => {
+        this.onSearch(1);
+      })
+      .catch((err) => {
+        message.error("Có lỗi xảy ra vui lòng thử lại sau");
+      });
+  };
+
+  renderActions(item) {
+    const disabled = item?.AlreadySalary;
+    return (
+      <React.Fragment>
+        {disabled ? (
+          <Tooltip title="Mở lại chỉnh sửa lương LX. Áp dụng với nhóm nhân sự phụ trách QL Lương LX">
+            <Button
+              className="button-action"
+              onClick={() => this.onClickUnLockInfo(item)}
+            >
+              <UnlockOutlined/>
+            </Button>
+          </Tooltip>
+        ) : (
+          <Tooltip title="Chốt lương LX">
+            <Button
+              className="button-action"
+              onClick={() => this.onClickLockInfo(item)}
+              disabled={disabled}
+            >
+              <LockOutlined/>
+            </Button>
+          </Tooltip>
+        )}
+      </React.Fragment>
+    );
+  }
+
+  setValueSearchAndSearch = (data) => {
+    const drivers = Array.isArray(data.DriverName)
+      ? data.DriverName.map((e) => {
+          return e.Id;
+        }).join(",")
+      : "";
+    this.setState({ driver: drivers }, () => {
+      this.onSearch(1);
+    });
+  };
+
+  renderTableData() {
+    const { loading, listPerPage, pagination, columns } = this.props;
+    const pageNo = pagination && pagination.pageNo ? pagination.pageNo : 1;
+    const onChangeFunc = this.onChangeRenderField;
+    const dataSources = this.renderFieldDataSources(listPerPage, onChangeFunc);
+    return (
+      <React.Fragment>
+        <CustomizeTable
+          bordered
+          responsive
+          ref={this.table}
+          id={`${this.state.screenName}TableData`}
+          pageSize={parseInt(import.meta.env.REACT_APP_DEFAULT_PAGE_SIZE)}
+          column={columns}
+          dataSource={dataSources}
+          keepPositionWhenChangeData
+          className={`${styleWithScrollTable("max-content-carmanage")} custom-table-v2`}
+          loading={loading}
+          pagination={{
+            customizable: true,
+          }}
+          allowSelection={true}
+          summaryBy={{
+            aggregations: [
+              ...getMathByFomule(columns),
+              {
+                func: "sum",
+                index: "Allowance",
+                getValue: getItem,
+                maskIndex: "AllowanceText",
+              },
+              {
+                func: "sum",
+                index: "SocialInsurance",
+                getValue: getItem,
+                maskIndex: "SocialInsuranceText",
+              },
+              {
+                func: "sum",
+                index: "GoodsMoney",
+                getValue: getItem,
+                maskIndex: "InventoryMoney",
+              },
+              {
+                func: "sum",
+                index: "OwedOil",
+                getValue: getItem,
+                maskIndex: "Oil",
+              },
+              {
+                func: "sum",
+                index: "GuaranteeFees",
+                getValue: getItem,
+                maskIndex: "Security",
+              },
+              {
+                func: "sum",
+                index: "OtherFees",
+                getValue: getItem,
+                maskIndex: "Other",
+              },
+            ],
+            label: "Tổng",
+          }}
+          filterBy={{
+            DriverName: { options: this.props.drivers },
+            onSearch: this.setValueSearchAndSearch,
+          }}
+          striped
+          columnsFixed={2}
+        />
+      </React.Fragment>
+    );
+  }
+
+  handleOpenModal() {
+    this.setState({
+      isShowModal: !this.state.isShowModal,
+    });
+  }
+
+  handleCloseModal() {
+    this.setState({
+      isShowModal: false,
+    });
+  }
+
+  onClickDriverCode(item, index, advanceOnConsignments) {
+    const indexDriverPlan = document.getElementById(
+      `index-driverplan-${index}`,
+    ).value;
+    const mapType = advanceOnConsignments.mapType;
+    if (mapType === "transport-fee") {
+      return;
+    }
+    this.setState({
+      modalData: item[indexDriverPlan],
+      isShowModal: true,
+    });
+  }
+
+  render() {
+    return (
+      <div>
+        <Row>
+          <Col>
+            <Card className={styleWithCard()}>
+              {this.renderSetupDialog()}
+              {this.renderModalConfirm()}
+              {this.renderModalLockCheckin()}
+              {this.renderModalConfig()}
+
+              <CardHeader>{this.renderCardHeader()}</CardHeader>
+
+              <CardBody>
+                {this.renderHeaderTable()}
+                {this.renderTableData()}
+                {this.renderPagination()}
+              </CardBody>
+            </Card>
+          </Col>
+        </Row>
+      </div>
+    );
+  }
+}
+
+function mapStateToProps(state) {
+  // console.log(
+  //   '🚀 ~ file: index.js:998 ~ mapStateToProps ~ state.settingInfoStore.loading || state.setupDialogStore.loading || state.driverSalaryStore.loading:',
+  //   state.settingInfoStore.loading,
+  //   state.setupDialogStore.loading,
+  //   state.driverSalaryStore.loading
+  // );
+
+  return {
+    loading:
+      state.settingInfoStore.loadingFetchAll ||
+      state.setupDialogStore.loading ||
+      state.driverSalaryStore.loading,
+    columns: state.setupDialogStore.displayColumns,
+    dataItems: state.settingInfoStore.dataItems,
+    listPerPage: state.driverSalaryStore.salaryInfos,
+    pagination: state.driverSalaryStore.pagination,
+    columnInfos: state.setupDialogStore.displayColumnInfos,
+    alertMessage: state.driverSalaryStore.alertMessage,
+    isDisableBtnSave: state.driverSalaryStore.isDisableBtnSave,
+    isDisplayBtnSave: state.driverSalaryStore.isDisplayBtnSave,
+    allSettingInfos: state.settingInfoStore.dataSettings,
+    displayColumnInfos: state.setupDialogStore.displayColumnInfos,
+    drivers: normalizeToOptions(
+      state.employeesReducer.listAll,
+      composeDriverName,
+    ),
+  };
+}
+
+const mapDispatchToProps = (dispatch) => {
+  return {
+    fetchSetupDialogColumns: (screenName) =>
+      dispatch(fetchSetupDialogColumns(screenName)),
+    getSettingInfoByGroupId: (groupId) =>
+      dispatch(getSettingInfoByGroupId(groupId)),
+    getDriverSalaryInfo: (pageNo, pageSize, monthYear, driverId) =>
+      dispatch(getDriverSalaryInfo(pageNo, pageSize, monthYear, driverId)),
+    getDriverSalaryInfoAll: (params) =>
+      dispatch(getDriverSalaryInfoAll(params)),
+    updateDriverSalaryInfo: (params) =>
+      dispatch(updateDriverSalaryInfo(params)),
+    handelChangeValueInputDriverSalary: (payload) =>
+      dispatch(handelChangeValueInputDriverSalary(payload)),
+    lockSalaryInfo: (mont, id) => dispatch(lockSalaryInfo(mont, id)),
+    getAllSettingInfo: () => {
+      dispatch(getAllSettingInfo());
+    },
+    getEmployeesByPosition: (id) => dispatch(getEmployeesByPosition(id)),
+    exportExcel: (data) => dispatch(exportExcel(data)),
+    handelDetailDriverSalary: (payload) =>
+      dispatch(handelDetailDriverSalary(payload)),
+  };
+};
+export default connect(mapStateToProps, mapDispatchToProps)(DriverIncome);
+const functionGetValueInput = (value) => {
+  return value?.props?.children[0]?.props?.value;
+};

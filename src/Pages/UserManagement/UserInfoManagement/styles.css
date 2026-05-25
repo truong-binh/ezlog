@@ -1,0 +1,233 @@
+.btn {
+  margin-right: 10px;
+  margin-bottom: 5px;
+}
+
+/* Style mới cho bảng */
+#tableData {
+  background: #ffffff !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+
+#tableData thead td {
+  background: #f8f9fa !important;
+  border: none !important;
+  border-bottom: 2px solid #e0e0e0 !important;
+  color: #333 !important;
+  font-weight: 600;
+  padding: 8px 12px !important;
+  height: 40px !important;
+  text-transform: uppercase !important;
+  font-size: 12px !important;
+  letter-spacing: 0.5px !important;
+}
+
+#tableData tbody tr {
+  border-bottom: 1px solid #e9ecef !important;
+  transition: background-color 0.2s ease;
+  height: 48px !important;
+}
+
+#tableData tbody tr:last-child {
+  border-bottom: none !important;
+}
+
+#tableData tbody tr:hover {
+  background-color: #f8f9fa !important;
+}
+
+#tableData tbody td {
+  border: none !important;
+  border-bottom: 1px solid #e9ecef !important;
+  padding: 6px 12px !important;
+  vertical-align: middle !important;
+  height: 48px !important;
+}
+
+#tableData tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+/* Custom Scrollbar cho bảng - Nhỏ hơn */
+.table-responsive {
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db #f9fafb;
+}
+
+.table-responsive::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+  background: #f9fafb;
+  border-radius: 10px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 10px;
+  border: 1px solid #f9fafb;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+.table-responsive::-webkit-scrollbar-corner {
+  background: #f9fafb;
+}
+
+/* Custom Scrollbar cho table wrapper nếu có - Nhỏ hơn */
+.tableScrollThead {
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db #f9fafb;
+}
+
+.tableScrollThead::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.tableScrollThead::-webkit-scrollbar-track {
+  background: #f9fafb;
+  border-radius: 10px;
+}
+
+.tableScrollThead::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 10px;
+  border: 1px solid #f9fafb;
+}
+
+.tableScrollThead::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Custom Scrollbar cho body - Nhỏ hơn */
+.card-body {
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db #f9fafb;
+}
+
+.card-body::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.card-body::-webkit-scrollbar-track {
+  background: #f9fafb;
+  border-radius: 10px;
+}
+
+.card-body::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 10px;
+  border: 1px solid #f9fafb;
+}
+
+.card-body::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Style cho avatar - ngăn nhấp nháy */
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 10px;
+  vertical-align: middle;
+  border: 2px solid #e0e0e0;
+  background-color: #f0f0f0;
+  flex-shrink: 0;
+}
+
+.user-info-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-name {
+  font-weight: 500;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+}
+
+/* Style cho trạng thái */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Ô vuông nhỏ indicator */
+.status-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.status-active {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.status-active .status-indicator {
+  background-color: #28a745;
+}
+
+.status-inactive {
+  background-color: #e9ecef;
+  color: #6c757d;
+  border: 1px solid #dee2e6;
+}
+
+.status-inactive .status-indicator {
+  background-color: #adb5bd;
+}
+
+.status-pending {
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeaa7;
+}
+
+.status-pending .status-indicator {
+  background-color: #ffc107;
+}
+
+/* Action buttons */
+.action-btn {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+}
+
+.action-btn .button-action {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: none;
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+
+.action-btn .button-action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}

@@ -1,0 +1,7 @@
+.examples :hover {
+  cursor: pointer;
+}
+
+.selected {
+  color: blue;
+}

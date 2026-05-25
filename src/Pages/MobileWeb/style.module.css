@@ -1,0 +1,64 @@
+.card-body {
+  min-height: auto;
+  width: 100%;
+}
+.card {
+  border: none;
+}
+
+@media only screen and (max-height: 640px) {
+  .card-body {
+    min-height: 640px;
+    max-height: 640px;
+    width: 100%;
+  }
+}
+
+@media only screen and (max-height: 731px) {
+  .card-body {
+    min-height: 731px;
+    width: 100%;
+  }
+}
+@media only screen and (max-height: 823px) {
+  .card-body {
+    min-height: 823px;
+    width: 100%;
+  }
+}
+
+@media only screen and (max-height: 568px) {
+  .card-body {
+    min-height: 568px;
+    width: 100%;
+  }
+}
+
+@media only screen and (max-height: 667px) {
+  .card-body {
+    min-height: 667px;
+    width: 100%;
+  }
+}
+@media only screen and (max-height: 1024px) {
+  .card-body {
+    min-height: 1024px;
+    width: 100%;
+  }
+}
+
+@media only screen and (max-height: 1366px) {
+  .card-body {
+    min-height: 1366px;
+    width: 100%;
+  }
+}
+
+.nav-item a {
+  color: #d8d8d8;
+}
+.nav-tabs .nav-link.active,
+.nav-tabs .nav-item.show .nav-link {
+  color: white;
+  background-color: #3498db;
+}

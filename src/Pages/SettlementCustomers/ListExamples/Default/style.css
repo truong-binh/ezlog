@@ -1,0 +1,55 @@
+/* @media (max-width: 1550px) {
+  .max-content-driver{
+      width: max-content
+  }
+} */
+.btn {
+  margin-right: 15px;
+  margin-bottom: 5px;
+}
+
+.btnXoa {
+  float: right;
+}
+
+#noPaddingLeft {
+  padding-left: 0px;
+}
+
+@media (max-width: 1580px) {
+  .max-content {
+    width: max-content;
+  }
+}
+
+.title-td td {
+  /* background: #eeee; */
+  font-weight: bold;
+}
+
+.total-td td {
+  font-style: italic;
+  font-weight: bold;
+}
+
+.td-item td {
+  vertical-align: middle;
+  padding: 4px;
+}
+
+.fomat_currency {
+  text-align: right;
+  padding: 3px;
+}
+
+.edit-content {
+  color: #20a8d8;
+  /* font-style: italic; */
+}
+
+.error-mes {
+  color: red;
+}
+table {
+  color: black !important;
+}

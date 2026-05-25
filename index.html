@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!--
+* CoreUI Pro - React.js Admin Template
+* @version v2.1.5
+* @link https://coreui.io/pro/react/
+* Copyright (c) 2018 creativeLabs Łukasz Holeczek
+* License (https://coreui.io/pro/license)
+-->
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="description" content="Hệ thống quản lý vận tải container" />
+  <meta name="author" content="Techlogs Teams" />
+  <meta name="keyword" content="Logistic, Techlogs Team" />
+  <title>eZLog</title>
+
+  <!-- Các icon giữ nguyên đường dẫn gốc / -->
+  <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png" />
+  <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png" />
+  <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png" />
+  <link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png" />
+  <link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png" />
+  <link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png" />
+  <link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png" />
+  <link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192x192.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+
+  <!-- Đã thay %PUBLIC_URL% bằng / -->
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="shortcut icon" href="/eZlog-Logo.png" />
+
+  <link rel="stylesheet" href="https://cdn.linearicons.com/free/1.0.0/icon-font.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.0.0/animate.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" />
+  <meta name="msapplication-TileColor" content="#ffffff" />
+  <meta name="msapplication-TileImage" content="/ms-icon-144x144.png" />
+  <meta name="theme-color" content="#ffffff" />
+
+  <script src="https://cdn.linearicons.com/free/1.0.0/svgembedder.min.js"></script>
+  <script>
+    const OPENED_TABS_NO = 'openedTabsNo';
+    const IS_OPENED_TAB = 'isOpenedTab';
+    window.onbeforeunload = function () {
+      let openedTabsNo = localStorage.getItem(OPENED_TABS_NO);
+      openedTabsNo--;
+      localStorage.setItem(OPENED_TABS_NO, openedTabsNo);
+    };
+    window.onload = function () {
+      // document.body.style.zoom = '80%';
+      // document.body.style.background = 'white';
+      let openedTabsNo = localStorage.getItem(OPENED_TABS_NO);
+      if (openedTabsNo === null) {
+        openedTabsNo = 1;
+      } else {
+        openedTabsNo++;
+      }
+      const isOpenedTab = sessionStorage.getItem(IS_OPENED_TAB);
+      if (openedTabsNo <= 1 && isOpenedTab === null) {
+        localStorage.clear();
+      }
+      localStorage.setItem(OPENED_TABS_NO, openedTabsNo);
+      sessionStorage.setItem(IS_OPENED_TAB, true);
+    };
+  </script>
+</head>
+
+<body>
+  <noscript> You need to enable JavaScript to run this app. </noscript>
+  <div id="root"></div>
+  <div id="headerFooter" style="display: none"></div>
+
+  <!-- QUAN TRỌNG: Script Entry Point cho Vite -->
+  <script type="module" src="/src/index.js"></script>
+
+  <!-- Nếu bạn vẫn giữ nguyên file là index.js và đã cấu hình loader, thì dùng dòng dưới -->
+  <!-- <script type="module" src="/src/index.js"></script> -->
+</body>
+
+</html>

@@ -1,0 +1,154 @@
+/* @media (max-width: 1550px) {
+  .max-content-driver{
+      width: max-content
+  }
+} */
+.btn {
+  margin-right: 15px;
+  margin-bottom: 5px;
+}
+
+.btnXoa {
+  float: right;
+}
+
+#noPaddingLeft {
+  padding-left: 0px;
+}
+
+@media (max-width: 1580px) {
+  .max-content {
+    width: max-content;
+  }
+}
+
+.title-td td {
+  background: #eeee;
+  font-weight: bold;
+  padding: 0, 75rem;
+}
+
+.total-td td {
+  font-style: italic;
+  font-weight: bold;
+}
+
+ol {
+  list-style-type: upper-roman;
+}
+
+.td-item td {
+  vertical-align: middle;
+  padding: 3px;
+}
+
+.error {
+  color: red;
+  font-size: 11px;
+}
+
+.link {
+  font-style: italic;
+  text-decoration: underline;
+}
+
+.fomat_currency {
+  text-align: right;
+  padding: 3px;
+}
+
+.edit-content {
+  color: #20a8d8;
+  text-align: right;
+  /* height: 100%; */
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  outline: none;
+}
+
+.edit-content-disable {
+  text-align: right;
+  /* height: 100%; */
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  outline: none;
+}
+.align-center-right-text {
+  text-align: right;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.receipt-table span.form-check {
+  transform: scale(2.5);
+}
+
+.card-label-form-refresh {
+  padding-bottom: 5px;
+  padding-top: 15px;
+  margin-top: -27px;
+}
+
+.label-form-refresh {
+  margin-top: -13 px;
+  margin-left: 5 px;
+  font-weight: bold;
+  background: white;
+}
+
+.dropdown-custom-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4;
+}
+
+.input-oil {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.dropdown-custom-btn {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #f5f5f5;
+  cursor: pointer;
+  font-size: 13px;
+  opacity: 1;
+}
+.dropdown-custom-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.dropdown-custom-oil {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 4px;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  max-height: 200px;
+  overflow-y: auto;
+  min-width: 200px;
+}
+
+.dropdown-custom-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+.dropdown-custom-item:hover {
+  background-color: #f5f5f5;
+}

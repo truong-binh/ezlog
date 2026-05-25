@@ -1,0 +1,65 @@
+import React from 'react';
+import moment from 'moment';
+
+import { SPARE_PART } from './WarningCarTable';
+
+export default function DropDownDashBoard({ item, handleClick, warningCars, activeTab }) {
+  return (
+    <div className="container-dropdown-dashboard">
+      <div className="dropdown">
+        <div
+          onClick={() => {
+            handleClick(item.id);
+          }}
+          className="d-flex w-100 font-weight-bold justify-content-between dropdown-title"
+        >
+          <div className="text-white  ">{item?.name}</div>
+          {activeTab === item.id ? (
+            <span className="fa fa-angle-up icon-dropdown" aria-hidden="true"></span>
+          ) : (
+            <span className="fa fa-angle-down icon-dropdown" aria-hidden="true"></span>
+          )}
+        </div>
+        <div style={{ display: `${activeTab === item.id ? 'block' : 'none'}` }} className="dropdown-content">
+          <table className="table-dropDown">
+            <thead className="head-table-dropDown">
+              <tr>
+                <th style={{ width: 20 }}>STT</th>
+                <th>Xe</th>
+                {item.tables.map((table, index) => {
+                  const width = 70 / item?.tables?.length;
+                  return (
+                    <th style={{ width: `${width}%` }} key={index}>
+                      {table.table}
+                    </th>
+                  );
+                })}
+              </tr>
+            </thead>
+            <tbody>
+              {warningCars.map((it, i) => {
+                return (
+                  <tr key={i}>
+                    <td>{i + 1}</td>
+                    <td>{`${it?.PrePlateNo}-${it?.PlateNo}`}</td>
+                    {item.tables.map((item, index) => {
+                      if (item?.Id && item?.Id === SPARE_PART) {
+                        return <th key={index}>{it?.WarningName}</th>;
+                      } else if (item?.Id && item?.Id === it?.WarningType) {
+                        return <th key={index}>{moment(it?.ExpirationDate).format('DD/MM/YYYY')}</th>;
+                      } else if (!item.Id) {
+                        return <th key={index}>{moment(it?.ExpirationDate).format('DD/MM/YYYY')}</th>;
+                      }
+                      return <th key={index}></th>;
+                    })}
+                    {/* <td>{moment(it?.ExpirationDate).format('DD/MM/YYYY')}</td> */}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}

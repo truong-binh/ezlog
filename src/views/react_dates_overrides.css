@@ -1,0 +1,57 @@
+.DateRangePicker_picker {
+    z-index: 10;
+    padding-top: 4px !important;
+    padding-bottom: 3px !important;
+}
+
+.DateInput_input {
+    padding-top: 4px !important;
+    padding-bottom: 3px !important;
+}
+
+/* .input-group-prepend {
+    height: 35px;
+} */
+
+.searchTextIcon {
+    height: 35px;
+}
+
+.DayPicker_weekHeader_li small {
+    font-size: 0 !important;
+}
+
+.DayPicker_weekHeader_li:nth-child(1) small::before {
+    content: "CN";
+    font-size: 12px;
+}
+
+.DayPicker_weekHeader_li:nth-child(2) small::before {
+    content: "T2";
+    font-size: 12px;
+}
+
+.DayPicker_weekHeader_li:nth-child(3) small::before {
+    content: "T3";
+    font-size: 12px;
+}
+
+.DayPicker_weekHeader_li:nth-child(4) small::before {
+    content: "T4";
+    font-size: 12px;
+}
+
+.DayPicker_weekHeader_li:nth-child(5) small::before {
+    content: "T5";
+    font-size: 12px;
+}
+
+.DayPicker_weekHeader_li:nth-child(6) small::before {
+    content: "T6";
+    font-size: 12px;
+}
+
+.DayPicker_weekHeader_li:nth-child(7) small::before {
+    content: "T7";
+    font-size: 12px;
+}

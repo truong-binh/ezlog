@@ -1,0 +1,33 @@
+.label-card {
+  width: 200px;
+  background-color: rgb(255, 255, 255);
+  padding: 5px;
+  border-radius: 5px;
+  margin-left: -15px;
+  display: inline-block;
+  margin-bottom: 10px;
+  width: fit-content;
+}
+.card-cover {
+  padding-bottom: 5px;
+  padding-top: 15px;
+  margin-top: -35px;
+}
+.card-border-style {
+  /* border: '1px solid #c8ced3';
+  border-radius: 5; */
+  margin: 10px 15px 30px 15px;
+}
+
+.card-inner {
+  border-radius: 5px;
+  border: solid 1px #c8ced3;
+  padding: 1.25rem 1.25rem 2.25rem 1.25rem;
+  margin-bottom: 15px;
+}
+.driver-plan-modal{
+    max-width: 1000px;
+}
+.truckingType-card{
+  padding: 1.25rem !important;
+}

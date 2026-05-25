@@ -1,0 +1,48 @@
+.btn{
+  margin-right: 15px;
+  margin-bottom: 5px;
+}
+
+/* .btnXoa{
+  float: right;
+}
+
+#noPaddingLeft{
+  padding-left: 0px;
+}
+
+@media (max-width: 1580px) {
+  .max-content{
+      width: max-content  
+  }
+} */
+.ReactModal__Overlay{
+  z-index: 1050 !important;
+}
+.button-receipt{
+  text-align: center;
+}
+.button-receipt .btn{
+  margin: 0px !important;
+}
+.image-gallery-image{
+  max-width: 1000px;
+  max-height: 600px;
+}
+/* .modal-content .modal-body .image-gallery-icon {
+  margin-top: 86px !important;
+} */
+.image-gallery-slide-wrapper{
+  min-height: 300px !important;
+}
+.image-gallery-thumbnail{
+  min-height: 77px;
+}
+.gallery-empty{
+  color: red;
+  text-align: center;
+}
+
+.receipt-table span.form-check {
+  transform: scale(2.5);
+}

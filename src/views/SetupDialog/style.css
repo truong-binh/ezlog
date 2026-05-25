@@ -1,0 +1,22 @@
+@import './draggable.css';
+
+.list-title ul li {
+  display: inline;
+  list-style: none;
+  float: left;
+}
+
+.modal-card-header {
+  padding: 8px;
+}
+
+.modal-body .card-body:not(:has(.submitSection)){
+  min-height: calc(100vh - 350px);
+  max-height: calc(100vh - 271px);
+  overflow: auto;
+  padding: 0;
+}
+
+.card:has(.card-body) {
+  margin: 0;
+}

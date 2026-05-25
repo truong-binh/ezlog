@@ -1,0 +1,29 @@
+.btn {
+  margin-right: 15px;
+  margin-bottom: 5px;
+}
+
+.btnXoa {
+  float: right;
+}
+
+#noPaddingLeft {
+  padding-left: 0px;
+}
+
+@media (max-width: 1580px) {
+  .max-content {
+    width: max-content;
+  }
+}
+
+.link {
+  font-style: italic;
+  text-decoration: underline;
+}
+
+/* .link:hover {
+  color: black;
+  font-style: normal;
+  font-weight: normal;
+} */

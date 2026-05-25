@@ -1,0 +1,76 @@
+.btn {
+  margin-right: 15px;
+  margin-bottom: 5px;
+}
+
+.btnXoa {
+  float: right;
+}
+
+#noPaddingLeft {
+  padding-left: 0px;
+}
+
+@media (max-width: 1580px) {
+  .max-content {
+    width: max-content;
+  }
+}
+
+.link {
+  font-style: italic;
+  text-decoration: underline;
+}
+
+.order-retail-edit-modal {
+  z-index: 1055 !important;
+}
+
+.order-retail-edit-modal .modal-dialog {
+  max-width: 800px;
+  width: 90vw;
+  margin: 1.75rem auto;
+}
+
+.order-retail-edit-modal .draggable-modal-header {
+  cursor: grab;
+  user-select: none;
+}
+
+.order-retail-edit-modal .draggable-modal-header:active {
+  cursor: grabbing;
+}
+
+.order-retail-edit-modal-body {
+  max-height: 70vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+#OrderManagementRetailTableData .action-btn {
+  flex-wrap: nowrap;
+  min-width: 180px;
+}
+
+#OrderManagementRetailTableData td[data-sticky-right="true"] .action-btn {
+  min-width: 180px;
+}
+
+#OrderManagementRetailTableData tbody tr {
+  cursor: pointer;
+}
+
+#OrderManagementRetailTableData tbody td[data-sticky-right="true"] {
+  cursor: default;
+}
+
+#OrderManagementRetailTableData tr#FilterRow .btn-danger {
+  white-space: nowrap;
+  min-width: 100%;
+}
+
+/* Bóng viền cột cố định trái */
+#scroll-virtualize .table-cell-fix-left-last {
+  box-shadow: 2px 0 4px rgba(0, 0, 0, 0.08);
+}
+

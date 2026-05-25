@@ -1,0 +1,18 @@
+stages:
+  - lint
+  - build
+  - deploy
+  - deploy-app
+  - nginx
+
+
+workflow:
+  rules:
+    # - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_COMMIT_BRANCH == "test"'
+    - when: never  # Mặc định không chạy với nhánh khác
+
+include:
+  - local: ".gitlab/ci/deploy-test.yml"
+    rules:
+      - if: '$CI_COMMIT_BRANCH == "test"'

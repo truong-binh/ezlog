@@ -1,0 +1,38 @@
+.btn{
+  margin-right: 15px;
+  margin-bottom: 5px;
+}
+
+.btnXoa{
+  float: right;
+}
+
+#noPaddingLeft{
+  padding-left: 0px;
+}
+
+.img-box {
+  width: 240px;
+  padding: 10px; 
+  border: 1px solid #d8dbe0; 
+  margin: 5px;
+}
+
+.img-item {
+  width: 190px
+}
+
+.btn-trash {
+  border: none;
+  background-color: #d9534f;
+}
+
+.icon-trash {
+  color: white;
+}
+
+@media (max-width: 1580px) {
+  .max-content{
+      width: max-content  
+  }
+}

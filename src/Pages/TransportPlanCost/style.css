@@ -1,0 +1,101 @@
+/* @media (max-width: 1550px) {
+  .max-content-driver{
+      width: max-content
+  }
+} */
+.btn {
+  margin-right: 15px;
+  margin-bottom: 5px;
+}
+
+.btnXoa {
+  float: right;
+}
+
+#noPaddingLeft {
+  padding-left: 0px;
+}
+
+@media (max-width: 1580px) {
+  .max-content {
+    width: max-content;
+  }
+}
+
+.title-td td {
+  background: #eeee;
+  font-weight: bold;
+  padding: 0, 75rem;
+}
+
+.total-td td {
+  font-style: italic;
+  font-weight: bold;
+}
+
+ol {
+  list-style-type: upper-roman;
+}
+
+.td-item td {
+  vertical-align: middle;
+  padding: 3px;
+}
+
+.error {
+  color: red;
+  font-size: 11px;
+}
+
+.link {
+  font-style: italic;
+  text-decoration: underline;
+}
+
+.fomat_currency {
+  text-align: right;
+  padding: 3px;
+}
+
+.edit-content {
+  color: #20a8d8;
+  text-align: right;
+  /* height: 100%; */
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  outline: none;
+}
+
+.edit-content-disable {
+  text-align: right;
+  /* height: 100%; */
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  outline: none;
+}
+.align-center-right-text {
+  text-align: right;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.receipt-table span.form-check {
+  transform: scale(2.5);
+}
+
+.card-label-form-refresh {
+  padding-bottom: 5px;
+  padding-top: 15px;
+  margin-top: -27px;
+}
+
+.label-form-refresh {
+  margin-top: -13 px;
+  margin-left: 5 px;
+  font-weight: bold;
+  background: white;
+}

@@ -1,0 +1,65 @@
+.attributes {
+  margin-top: 2em;
+}
+
+.splitcontent {
+  overflow: auto;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.splitcontentleft {
+  flex: 1;
+  margin-right: 5px;
+}
+
+.attribute {
+  padding-left: 180px;
+  clear: left;
+  min-height: 1.8em;
+}
+
+.label {
+  width: 170px;
+  margin-left: -180px;
+  font-weight: bold;
+  float: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.value {
+  overflow: auto;
+  text-overflow: ellipsis;
+}
+
+.progress {
+  display: flex;
+  height: 1rem;
+  overflow: hidden;
+  line-height: 0;
+  font-size: 0.65625;
+  border-radius: 0.25rem;
+  background-color: #ebedef;
+}
+
+.note {
+  margin-bottom: 1rem;
+}
+
+.note-header {
+  border-bottom: 1px solid #ccc;
+  font-weight: normal;
+}
+
+ul.details {
+  color: #959595;
+  margin-bottom: 1.5em;
+}
+
+.working-history {
+  padding: 0.6px;
+  margin-bottom: 10px;
+  border: 1px solid #d7d7d7;
+  border-radius: 0 0 3px 3px / 0 0 3px 3px;
+}

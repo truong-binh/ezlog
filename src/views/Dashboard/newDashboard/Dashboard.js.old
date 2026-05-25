@@ -1,0 +1,227 @@
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { Link } from 'react-router-dom';
+import { Col, Row } from 'reactstrap';
+import {
+  closeHeader,
+  GetFuelUsageReport,
+  getPermissions,
+  getRealTimeTractorTrailer,
+  GetReportPayment,
+  GetRevenueByDay,
+  GetSemiTrailerWeight,
+  getTruckingPlanGrouped,
+  openHeader
+} from 'actions';
+import { formatNumberCalculateResult } from 'commons/MathUtils';
+import { registerTopicFirebase } from 'commons/notificationConfigUtils';
+import { decodeJwt } from 'commons/utils';
+import moment from 'moment';
+
+import ChartBody from './ChartBody';
+import {
+  DISABLE_REPORT_PAYMENT,
+  DISABLE_SEMI_TRAILER_WEIGHT_2,
+  vietSubDataCarHeader,
+  vietsubRealTimeTractorTrailer
+} from './data';
+import HeaderCardBody from './headerCardBody';
+import HeaderCardDashBoard from './headerCardDashBoard';
+import LineChartFooter from './lineChartFooter';
+import PieChartFooter from './pieChartFooter';
+import WarningCarTable from './WarningCarTable';
+
+export default function NewDashboard() {
+  const dispatch = useDispatch();
+  const [dataCarHeader, setDataCarHeader] = useState([]);
+  const { RealTimeTractorTrailer, TruckingPlanGrouped, RevenueByDay, SemiTrailerWeight, Permissions } = useSelector(
+    (state) => state.dashboardStore
+  );
+
+  //RealTimeTractorTrailer
+  const arrayRealTimeTractorTrailer = [];
+  RealTimeTractorTrailer.forEach((item) => {
+    Object.keys(item).forEach((it) => {
+      if (it === 'TractorTrailerCount') return;
+      arrayRealTimeTractorTrailer.push({
+        [it]: item[it],
+        vietsub: vietsubRealTimeTractorTrailer[it].realTime,
+        svgTractorTrailer: vietsubRealTimeTractorTrailer[it].svg,
+        color: vietsubRealTimeTractorTrailer[it].color,
+        value: item[it],
+        linkTo: vietsubRealTimeTractorTrailer[it].linkTo,
+        disable: vietsubRealTimeTractorTrailer[it].disable
+      });
+    });
+  });
+  //TruckingPlanGrouped
+  const arrayTruckingPlanGrouped = TruckingPlanGrouped.map((item) => {
+    return {
+      name: moment(item.Date).format('DD/MM/YYYY'),
+      amt: item.PrimaryCompanyCount,
+      pv: item.VendorCount,
+      'Xe nội bộ': item.PrimaryCompanyCount,
+      'Xe vendor': item.VendorCount
+    };
+  });
+
+  const getPercent = (item) => {
+    if (!item[0] || !item[1]) return 100;
+    // const percent = ((item[0].Total - item[1].Total) / item[0].Total) * 100;
+    const percent = item[1].Total - item[0].Total;
+    const result = percent === -Infinity ? 0 : percent;
+    return percent ? result : 0;
+  };
+
+  const formatPercent = (item) => {
+    if (!item[0] || !item[1]) return 100;
+    // const percent = ((item[0].Total - item[1].Total) / item[0].Total) * 100;
+    const percent = (item[1].Total / item[0].Total) * 100;
+    const result = percent === -Infinity ? 0 : percent;
+    return formatNumberCalculateResult(Math.abs(percent ? result : 0), 0)
+      .toString()
+      .replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  };
+
+  const arrCarHeader = dataCarHeader.map((item, index) => {
+    return {
+      Total: (item.length > 1 ? item?.[1] : item?.[0])?.Total?.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') ?? 0,
+      percen: getPercent(item),
+      percenFormat: formatPercent(item),
+      name: vietSubDataCarHeader[index].name,
+      unit: vietSubDataCarHeader[index].unit,
+      time: vietSubDataCarHeader[index].time,
+      linkTo: vietSubDataCarHeader[index].linkTo,
+      disable: vietSubDataCarHeader[index].disable
+    };
+  });
+
+  //SemiTrailerWeight
+  const arraySemiTrailerWeight = [];
+  SemiTrailerWeight.forEach((item) => {
+    arraySemiTrailerWeight.push({
+      name: moment(item.Date).format('DD/MM/YYYY'),
+      'Xe đủ tải': item.SufficientWeight,
+      'xe thiếu tải': item.InsufficientWeight,
+      'xe quá tải': item.ExceedWeight
+    });
+  });
+
+  const registerTopicForNotification = () => {
+    const accessToken = localStorage.getItem('access_token');
+    if (!accessToken) return;
+    const decodeTokenInfo = decodeJwt(accessToken);
+    const { groups = '', companyName } = decodeTokenInfo;
+    const payload = {
+      user_id: +localStorage.getItem('employeeInfoId'),
+      db_id: +localStorage.getItem('companyId'),
+      user_name: localStorage.getItem('username'),
+      full_name: localStorage.getItem('displayName'),
+      company_name: companyName,
+      group_ids: groups.split(',')?.map((el) => +el)
+    };
+    registerTopicFirebase(payload);
+  };
+
+  //
+  useEffect(() => {
+    dispatch(getRealTimeTractorTrailer());
+    dispatch(getTruckingPlanGrouped());
+    dispatch(getPermissions());
+    const fromDate = moment().add(-7, 'days').format('YYYY-MM-DD');
+    const toDate = moment().format('YYYY-MM-DD');
+    dispatch(GetSemiTrailerWeight({ fromDate, toDate }));
+    Promise.all([dispatch(GetRevenueByDay()), dispatch(GetReportPayment()), dispatch(GetFuelUsageReport())]).then(
+      (res) => {
+        const dataCarHeader = res.map((item) => item.value.data.data);
+        setDataCarHeader(dataCarHeader);
+      }
+    );
+    registerTopicForNotification();
+  }, []);
+  return (
+    <div className="container__NewDashboard">
+      <Row>
+        <Col>
+          <Row className="justify-content-between w-100 m-auto header__NewDashboard">
+            {arrCarHeader.map((item, index) => {
+              return <HeaderCardDashBoard key={index} item={item} Permissions={Permissions} />;
+            })}
+          </Row>
+
+          <div className="body__NewDashboard">
+            <div className="d-flex justify-content-between w-100">
+              <p className="font-weight-bold">Báo cáo tỉ lệ sử dụng phương tiện</p>
+              <div style={{ cursor: 'no-drop' }}>
+                <i className="fa fa-download ml-2" aria-hidden="true"></i>
+                <i className="fa fa-cog ml-2" aria-hidden="true"></i>
+                <i className="fa fa-arrows-alt ml-2" aria-hidden="true"></i>
+              </div>
+            </div>
+            <div className="d-flex justify-content-between w-100 header-carbody-NewDashboard">
+              {arrayRealTimeTractorTrailer?.map((item, index) => {
+                return (
+                  <div key={index}>
+                    <Link
+                      style={{ textDecoration: 'none' }}
+                      to={Permissions.includes(item.disable) ? item.linkTo : '#'}
+                    >
+                      <HeaderCardBody item={item} />
+                    </Link>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="chart-body">
+              <ChartBody arrayTruckingPlanGrouped={arrayTruckingPlanGrouped} />
+            </div>
+          </div>
+
+          <div className="d-flex mt-3 mb-3 justify-content-between">
+            <div className=" pie-chart-footer">
+              <div className="d-flex justify-content-between w-100">
+                <p className="font-weight-bold">Quản lí chi phí hàng tháng</p>
+                <div style={{ cursor: 'no-drop' }}>
+                  <i className="fa fa-download ml-2" aria-hidden="true"></i>
+                  <i className="fa fa-cog ml-2" aria-hidden="true"></i>
+                  <Link
+                    className="link"
+                    to={Permissions.includes(DISABLE_REPORT_PAYMENT) ? 'report/revenue-cost-follow-car' : '#'}
+                  >
+                    <i className="fa fa-arrows-alt  ml-2 hover-icon-dashboard" aria-hidden="true"></i>
+                  </Link>
+                </div>
+              </div>
+              <div>
+                <PieChartFooter RevenueByDay={RevenueByDay} />
+              </div>
+            </div>
+
+            <div className="line-chart-footer">
+              <div className="d-flex justify-content-between w-100">
+                <p className="font-weight-bold">Hiệu quả sử dụng đầu kéo</p>
+                <div style={{ cursor: 'no-drop' }}>
+                  <i className="fa fa-download ml-2" aria-hidden="true"></i>
+                  <i className="fa fa-cog ml-2" aria-hidden="true"></i>
+                  <Link
+                    className="link"
+                    to={Permissions.includes(DISABLE_SEMI_TRAILER_WEIGHT_2) ? 'report/safe-load-of-semi-trailer' : '#'}
+                  >
+                    <i className="fa fa-arrows-alt  ml-2 hover-icon-dashboard" aria-hidden="true"></i>
+                  </Link>
+                </div>
+              </div>
+              <div className="container-line-chart">
+                <LineChartFooter SemiTrailerWeight={arraySemiTrailerWeight} />
+              </div>
+            </div>
+          </div>
+        </Col>
+        <Col>
+          <WarningCarTable />
+        </Col>
+      </Row>
+    </div>
+  );
+}

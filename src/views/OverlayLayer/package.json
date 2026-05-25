@@ -1,0 +1,6 @@
+{
+  "name": "OverlayLayer",
+  "version": "0.0.0",
+  "private": true,
+  "main": "./OverlayLayer.js"
+}

@@ -1,0 +1,5 @@
+.list-title ul li {
+  display: inline;
+  list-style: none;
+  float: left;
+}

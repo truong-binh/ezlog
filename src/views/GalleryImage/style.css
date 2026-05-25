@@ -1,0 +1,10 @@
+.react-viewer-attribute {
+    color: white;
+    background: #878787;
+    padding-left: 40px;
+    font-size: 16px;
+}
+span.react-viewer-img-details {
+    margin-left: 5px;
+    display: none;
+}

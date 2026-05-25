@@ -1,0 +1,66 @@
+.ql-container.ql-snow {
+  border: 1px solid #ccc;
+  min-height: 200px;
+}
+.ql-editor {
+  min-height: 200px;
+}
+.email-form {
+  margin-bottom: 10px;
+}
+.email-form .tags-input-wrapper {
+  border-radius: 25px;
+  display: flex;
+  flex-wrap: wrap;
+  height: auto;
+}
+.email-form .tags-input {
+  display: inline;
+  width: 125px !important;
+}
+.email-form input {
+  border-radius: 25px;
+}
+.email-form label {
+  font-weight: bold;
+}
+.email-form .tags-input-wrapper span {
+  overflow: unset !important;
+  display: flex;
+  flex-wrap: wrap;
+}
+.email-attach-file {
+}
+.email-file-attach .button-delete-file {
+  float: right;
+  display: inline-block;
+  cursor: pointer;
+}
+.name-file {
+  margin-bottom: 5px;
+}
+.email-file-attach {
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+.ReactGridGallery_tile-viewport {
+  height: 180px !important;
+  margin: 0 !important;
+  width: 250px !important;
+}
+.ReactGridGallery_tile-viewport img {
+  width: 100% !important;
+  height: 100% !important;
+  margin-top: 0px !important;
+}
+.email-modal-image {
+  min-width: 800px !important;
+}
+.ReactGridGallery_tile-description {
+  background: rgba(225, 225, 225, 0.75) !important;
+  bottom: 0px;
+  padding-bottom: 4px;
+}
+.ReactGridGallery_tile-icon-bar div{
+  visibility: visible !important;
+}

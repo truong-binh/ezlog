@@ -1,0 +1,28 @@
+client-system:build-docker-test:
+  tags:
+    - client
+  stage: build
+  script:
+    - docker compose --env-file docker-compose.${CI_COMMIT_BRANCH}.env build
+  rules:
+    - if: $CI_COMMIT_BRANCH == "test"
+      when: manual
+
+client-system:run-docker-test:
+  tags:
+    - client
+  stage: deploy
+  needs: ["client-system:build-docker-test"]
+  script:
+    - if [ -z "$TEST_CODE_PATH_TO_PROJECT" ]; then echo "TEST_CODE_PATH_TO_PROJECT is not set"; exit 1; fi
+    - export CODE_PATH_TO_PROJECT=$TEST_CODE_PATH_TO_PROJECT
+    - export SERVICE_PATH=${CODE_PATH_TO_PROJECT}/${CI_COMMIT_BRANCH}/ezlog-${CI_COMMIT_BRANCH}-client-system
+    - echo $SERVICE_PATH
+    - mkdir -p $SERVICE_PATH
+    - cp -f ./docker-compose.yml $SERVICE_PATH/docker-compose.yml
+    - cp -f ./docker-compose.${CI_COMMIT_BRANCH}.env $SERVICE_PATH/.env
+    - cd $SERVICE_PATH
+    - docker compose up -d --remove-orphans
+  rules:
+    - if: $CI_COMMIT_BRANCH == "test"
+

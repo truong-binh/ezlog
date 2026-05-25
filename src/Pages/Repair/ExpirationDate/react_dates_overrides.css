@@ -1,0 +1,85 @@
+.DateRangePicker_picker {
+    z-index: 10;
+    padding-top: 4px !important;
+    padding-bottom: 3px !important;
+}
+
+.DateInput_input {
+    padding-top: 4px !important;
+    padding-bottom: 3px !important;
+}
+
+/* .input-group-prepend {
+    height: 35px;
+} */
+
+.searchTextIcon {
+    height: 35px;
+}
+
+#expirationDateRepairTable thead th.sticky-right-column,
+#expirationDateRepairTable tbody td.sticky-right-column {
+    position: sticky;
+    right: 0;
+    width: 110px !important;
+    min-width: 110px !important;
+    max-width: 110px !important;
+    white-space: nowrap;
+}
+
+#expirationDateRepairTable thead th.sticky-right-column {
+    background-color: #e2e4e9 !important;
+    z-index: 9999 !important;
+}
+
+#expirationDateRepairTable tbody td.sticky-right-column {
+    background-color: #fff !important;
+    z-index: 1 !important;
+}
+
+#expirationDateRepairTable thead th.sticky-right-column {
+    box-shadow: -6px 0 8px -6px rgba(0, 0, 0, 0.18);
+}
+
+#expirationDateRepairTable tbody td.sticky-right-column {
+    box-shadow: -6px 0 8px -6px rgba(0, 0, 0, 0.12);
+}
+
+.DayPicker_weekHeader_li small {
+    font-size: 0 !important;
+}
+
+.DayPicker_weekHeader_li:nth-child(1) small::before {
+    content: "CN";
+    font-size: 12px;
+}
+
+.DayPicker_weekHeader_li:nth-child(2) small::before {
+    content: "T2";
+    font-size: 12px;
+}
+
+.DayPicker_weekHeader_li:nth-child(3) small::before {
+    content: "T3";
+    font-size: 12px;
+}
+
+.DayPicker_weekHeader_li:nth-child(4) small::before {
+    content: "T4";
+    font-size: 12px;
+}
+
+.DayPicker_weekHeader_li:nth-child(5) small::before {
+    content: "T5";
+    font-size: 12px;
+}
+
+.DayPicker_weekHeader_li:nth-child(6) small::before {
+    content: "T6";
+    font-size: 12px;
+}
+
+.DayPicker_weekHeader_li:nth-child(7) small::before {
+    content: "T7";
+    font-size: 12px;
+}

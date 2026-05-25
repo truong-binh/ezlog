@@ -1,0 +1,485 @@
+@media (max-width: 1550px) {
+  .max-content-driver {
+    width: max-content;
+  }
+}
+
+tbody .loading {
+  border: 2px solid #c8ced3;
+}
+
+tbody .loading {
+  color: #c8ced3;
+}
+
+.actions {
+  width: 200px;
+}
+
+.no {
+  width: 20px;
+}
+
+.rows_background_warning {
+  background-color: #f0e68c !important;
+}
+
+/* .table-fixed thead > tr:first-child th:first-child,
+.table-fixed tr td:first-child {
+  position: -webkit-sticky;
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: #cccc;
+} */
+
+/* .table-fixed thead > tr:first-child th:nth-child(2),
+.table-fixed tr td:nth-child(2) {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: #cccc;
+} */
+
+.fixed-column_showSideBar_notMinimize {
+  position: sticky;
+  left: 258px;
+  z-index: 2;
+  background: #cccc;
+}
+tr.fixed-column_showSideBar_minimize {
+  position: sticky;
+  left: 0px;
+  z-index: 2 !important;
+  /* background: #999; */
+}
+
+tr.fixed-column_disappearSideBar {
+  position: sticky;
+  left: 0;
+  z-index: 2 !important;
+  /* background: #cccc; */
+}
+
+th.fixed-column_showSideBar_minimize {
+  position: sticky;
+  z-index: 4 !important;
+  background-color: #e2e4e9;
+}
+
+th.fixed-column_disappearSideBar {
+  position: sticky;
+  z-index: 4 !important;
+  background-color: #e2e4e9;
+}
+
+td.fixed-column_showSideBar_minimize,
+td.fixed-column_disappearSideBar {
+  position: sticky;
+  z-index: 2;
+}
+
+th.sticky-right-column {
+  position: sticky;
+  right: 0;
+  z-index: 15;
+  background-color: #dce5ed;
+}
+
+td.sticky-right-column {
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  background-color: #fff;
+}
+
+.tableScrollThead thead th.sticky-right-column {
+  z-index: 15 !important;
+  background-color: #dce5ed !important;
+}
+
+.tableScrollThead tr#FilterRow th.sticky-right-column {
+  z-index: 14 !important;
+  background-color: #fff !important;
+}
+
+.tableScrollThead tbody td[data-sticky-right="true"],
+.tableScrollThead tbody td.sticky-right-column {
+  z-index: 1 !important;
+}
+
+.row-header {
+  background-color: #d0cece;
+  font-weight: 700;
+  z-index: 20;
+}
+
+.row-header-value {
+  text-align: right;
+}
+
+.btn-delete-bulk {
+  margin-left: 40px;
+}
+.css-kdz1p4-option {
+  /* color: black; */
+  color: hsl(0, 0%, 50%) !important;
+}
+.css-48ayfv {
+  width: 100% !important;
+}
+.css-1r4vtzz {
+  width: 100% !important;
+}
+.filter-search{
+  background-color: #fff;
+}
+.filter-search div {
+  z-index: 3;
+}
+
+.table .form-check {
+  transform: scale(1.5);
+}
+html:not([dir='rtl']) .form-check {
+  padding-left: 0.85rem;
+}
+.sticky-footer-summary-table {
+  position: sticky;
+  bottom: 0;
+  background-color: #dce5ed !important;
+}
+
+.sticky-footer-summary-table td {
+  background-color: #dce5ed !important;
+}
+.table-cell-fix-left-last::after {
+  box-shadow: inset 10px 0 8px -8px #00000026;
+}
+.table-cell-fix-left-last::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: -1px;
+  width: 30px;
+  transform: translate(100%);
+  transition: box-shadow 0.3s;
+  content: '';
+  pointer-events: none;
+}
+
+.scroll-container {
+  will-change: transform;
+}
+
+.tableScrollThead thead tr#FilterRow th {
+  background-color: #fff;
+}
+
+#scroll-virtualize .tableScrollThead thead tr#FilterRow th {
+  position: sticky !important;
+}
+
+.filter-search th.sticky-right-column {
+  position: sticky !important;
+  right: 0 !important;
+  z-index: 14 !important;
+  background-color: #fff !important;
+}
+
+/* Table borders */
+.tableScrollThead {
+  border-collapse: collapse !important;
+  border: 1px solid #dee2e6 !important;
+}
+
+.tableScrollThead thead th {
+  border: 1px solid #dee2e6 !important;
+}
+
+.tableScrollThead thead td {
+  border: 1px solid #dee2e6 !important;
+}
+
+.tableScrollThead tbody tr {
+  border: 1px solid #dee2e6 !important;
+}
+
+.tableScrollThead tbody td {
+  border: 1px solid #dee2e6 !important;
+  background-color: #fff;
+}
+
+.tableScrollThead tbody th {
+  border: 1px solid #dee2e6 !important;
+}
+
+
+/* Custom Scrollbar cho bảng - Nhỏ hơn */
+.table-responsive {
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db #f9fafb;
+}
+
+.table-responsive::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+  background: #f9fafb;
+  border-radius: 10px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 10px;
+  border: 1px solid #f9fafb;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+.table-responsive::-webkit-scrollbar-corner {
+  background: #f9fafb;
+}
+
+/* Custom Scrollbar cho table wrapper nếu có - Nhỏ hơn */
+.tableScrollThead {
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db #f9fafb;
+}
+
+.tableScrollThead::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.tableScrollThead::-webkit-scrollbar-track {
+  background: #f9fafb;
+  border-radius: 10px;
+}
+
+.tableScrollThead::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 10px;
+  border: 1px solid #f9fafb;
+}
+
+.tableScrollThead::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Custom Scrollbar cho body - Nhỏ hơn */
+.card-body {
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db #f9fafb;
+}
+
+.card-body::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.card-body::-webkit-scrollbar-track {
+  background: #f9fafb;
+  border-radius: 10px;
+}
+
+.card-body::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 10px;
+  border: 1px solid #f9fafb;
+}
+
+.card-body::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+
+/* Style cho avatar - ngăn nhấp nháy */
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 10px;
+  vertical-align: middle;
+  border: 2px solid #e0e0e0;
+  background-color: #f0f0f0;
+  flex-shrink: 0;
+}
+
+.user-info-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-name {
+  font-weight: 500;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+}
+
+/* Style cho trạng thái */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Ô vuông nhỏ indicator */
+.status-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.status-active {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.status-active .status-indicator {
+  background-color: #28a745;
+}
+
+.status-inactive {
+  background-color: #e9ecef;
+  color: #6c757d;
+  border: 1px solid #dee2e6;
+}
+
+.status-inactive .status-indicator {
+  background-color: #adb5bd;
+}
+
+.status-pending {
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeaa7;
+}
+
+.status-pending .status-indicator {
+  background-color: #ffc107;
+}
+
+/* Action buttons */
+.action-btn {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+}
+
+.action-btn .button-action {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: none;
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+
+.action-btn .button-action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Sticky cột actions bên phải — z-index thấp hơn thead để không đè header khi cuộn */
+td[data-sticky-right="true"] {
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  background-color: #fff;
+}
+
+/* Giữ màu đúng khi row được hover */
+tr:hover td[data-sticky-right="true"] {
+  background: inherit;
+}
+
+/* Đảm bảo selected row cũng giữ màu */
+tr.selected td[data-sticky-right="true"] {
+  background: inherit;
+}
+
+/* --- Sticky panes trong #scroll-virtualize (quản lý lô hàng & tương tự) --- */
+#scroll-virtualize .tableScrollThead > thead {
+  height: auto !important;
+  margin-bottom: 0 !important;
+  position: static !important;
+  top: auto !important;
+  z-index: auto !important;
+}
+
+#scroll-virtualize .tableScrollThead {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+
+#scroll-virtualize .tableScrollThead thead tr:first-child th {
+  top: 0 !important;
+  z-index: 20 !important;
+  background: #dce5ed !important;
+}
+
+#scroll-virtualize .tableScrollThead thead tr#FilterRow th {
+  top: 40px !important;
+  z-index: 19 !important;
+  background: #fff !important;
+}
+
+#scroll-virtualize .tableScrollThead thead tr:first-child th.fixed-column_disappearSideBar,
+#scroll-virtualize .tableScrollThead thead tr:first-child th.fixed-column_showSideBar_minimize {
+  z-index: 22 !important;
+}
+
+#scroll-virtualize .tableScrollThead thead tr#FilterRow th.fixed-column_disappearSideBar,
+#scroll-virtualize .tableScrollThead thead tr#FilterRow th.fixed-column_showSideBar_minimize {
+  z-index: 21 !important;
+}
+
+#scroll-virtualize .tableScrollThead tbody td.fixed-column_disappearSideBar,
+#scroll-virtualize .tableScrollThead tbody td.fixed-column_showSideBar_minimize {
+  z-index: 4 !important;
+  background: #fff !important;
+}
+
+#scroll-virtualize tr.sticky-footer-summary-table.row-header {
+  z-index: auto !important;
+  position: relative;
+}
+
+#scroll-virtualize .tableScrollThead tr.sticky-footer-summary-table td {
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 8 !important;
+  background: #dce5ed !important;
+  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.08);
+}
+
+#scroll-virtualize .tableScrollThead tr.sticky-footer-summary-table td.fixed-column_disappearSideBar,
+#scroll-virtualize .tableScrollThead tr.sticky-footer-summary-table td.fixed-column_showSideBar_minimize {
+  z-index: 12 !important;
+  background: #dce5ed !important;
+}
+
+#scroll-virtualize .tableScrollThead tr.sticky-footer-summary-table td.sticky-right-column,
+#scroll-virtualize .tableScrollThead tr.sticky-footer-summary-table td[data-sticky-right="true"] {
+  z-index: 11 !important;
+  background: #dce5ed !important;
+}

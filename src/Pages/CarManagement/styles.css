@@ -1,0 +1,85 @@
+/* ============================================================
+   CarManagement – styles.css
+   ============================================================ */
+
+/* ── Bảng: header + filter không bị đè (override _custom.scss) ── */
+#scroll-virtualize.car-management-table-wrapper .tableScrollThead > thead,
+.car-management-table-wrapper #scroll-virtualize .tableScrollThead > thead {
+  height: auto !important;
+  margin-bottom: 0 !important;
+  position: static !important;
+  top: auto !important;
+  z-index: auto !important;
+}
+
+.car-management-table-wrapper #scroll-virtualize .tableScrollThead {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+
+.car-management-table-wrapper #scroll-virtualize .tableScrollThead thead tr:first-child th {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 20 !important;
+  background: #dce5ed !important;
+}
+
+.car-management-table-wrapper #scroll-virtualize .tableScrollThead thead tr#FilterRow th {
+  position: sticky !important;
+  top: 40px !important;
+  z-index: 19 !important;
+  background: #fff !important;
+  min-height: 38px;
+  box-shadow: 0 1px 0 #dee2e6;
+}
+
+.car-management-table-wrapper #scroll-virtualize .tableScrollThead thead tr#FilterRow th.sticky-right-column {
+  z-index: 21 !important;
+  background: #fff !important;
+}
+
+/* ── Cố định cột "Chức năng" (actions) dính phải ── */
+#CarManagemnetTableData thead tr:first-child th:last-child {
+  position: sticky !important;
+  right: 0 !important;
+  z-index: 22 !important;
+  background: #dce5ed !important;
+  color: #000 !important;
+  box-shadow: -3px 0 6px rgba(0, 0, 0, 0.12);
+}
+
+#CarManagemnetTableData tbody tr td:last-child {
+  position: sticky !important;
+  right: 0 !important;
+  z-index: 2 !important;
+  background: #ffffff !important;
+  box-shadow: -3px 0 6px rgba(0, 0, 0, 0.08);
+}
+
+#CarManagemnetTableData tbody tr:hover td:last-child {
+  background: #f0f0f0 !important;
+}
+
+#CarManagemnetTableData tbody tr:nth-child(even) td:last-child {
+  background: #f9f9f9 !important;
+}
+
+#CarManagemnetTableData tbody tr:nth-child(even):hover td:last-child {
+  background: #f0f0f0 !important;
+}
+
+/* ── Con trỏ chuột trên hàng ── */
+#CarManagemnetTableData tbody tr {
+  cursor: pointer;
+}
+
+/* ── Draggable Modal ── */
+.car-management-modal .modal-header {
+  cursor: move;
+  user-select: none;
+}
+
+.car-management-modal .modal-dialog {
+  transition: none !important;
+  margin: 0 !important;
+}
